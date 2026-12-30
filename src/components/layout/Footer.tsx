@@ -2,10 +2,13 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { businessConfig } from '@/config/business';
-import { resolvePublicAsset } from '@/utils/cn';
+import { useTranslation } from '@/hooks/useTranslation';
+import { ShinyLogo3D } from '@/components/ui/ShinyLogo3D';
 import { openWhatsAppChat } from '@/utils/whatsapp';
 
 export const Footer: React.FC = () => {
+  const { t } = useTranslation();
+
   const handleWhatsApp = () => {
     openWhatsAppChat(
       `Hello ${businessConfig.brandName},\nI would like to enquire about Indian catering for an upcoming event.`
@@ -19,52 +22,48 @@ export const Footer: React.FC = () => {
           {/* Brand */}
           <div className="space-y-4">
             <Link to="/" className="inline-flex items-center gap-3">
-              <img
-                src={resolvePublicAsset('./icons/lotus-mark.svg')}
-                alt=""
-                className="h-10 w-10 rounded-xl"
-              />
+              <ShinyLogo3D size="md" />
               <div>
                 <p className="font-display text-xl font-semibold text-ivory">
                   {businessConfig.brandName}
                 </p>
                 <p className="font-ornament text-xs uppercase tracking-[0.2em] text-gold">
-                  {businessConfig.brandTagline}
+                  {t.brandSubtitle}
                 </p>
               </div>
             </Link>
-            <p className="text-sm leading-relaxed text-ivory-muted/75">
-              {businessConfig.heroSubheadline}
-            </p>
+            <p className="text-sm leading-relaxed text-ivory-muted/75">{t.hero.subheadline}</p>
           </div>
 
           {/* Showroom */}
           <div>
-            <h3 className="font-display text-base font-semibold text-gold-light">Explore</h3>
+            <h3 className="font-display text-base font-semibold text-gold-light">
+              {t.footer.explore}
+            </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
                 <Link to="/menu" className="transition hover:text-gold-light">
-                  Indian Food Catalogue
+                  {t.nav.menu}
                 </Link>
               </li>
               <li>
                 <Link to="/packages" className="transition hover:text-gold-light">
-                  Catering Packages
+                  {t.nav.packages}
                 </Link>
               </li>
               <li>
                 <Link to="/builder" className="transition hover:text-gold-light">
-                  Interactive Menu Builder
+                  {t.nav.builder}
                 </Link>
               </li>
               <li>
                 <Link to="/services" className="transition hover:text-gold-light">
-                  Catering Services
+                  {t.nav.services}
                 </Link>
               </li>
               <li>
                 <Link to="/gallery" className="transition hover:text-gold-light">
-                  Culinary Gallery
+                  {t.nav.gallery}
                 </Link>
               </li>
             </ul>
@@ -72,26 +71,28 @@ export const Footer: React.FC = () => {
 
           {/* Planning */}
           <div>
-            <h3 className="font-display text-base font-semibold text-gold-light">Planning</h3>
+            <h3 className="font-display text-base font-semibold text-gold-light">
+              {t.footer.planning}
+            </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
                 <Link to="/cart" className="transition hover:text-gold-light">
-                  Catering Cart & Estimates
+                  {t.nav.cart}
                 </Link>
               </li>
               <li>
                 <Link to="/enquiry" className="transition hover:text-gold-light">
-                  Event Enquiry Form
+                  {t.enquiry.title}
                 </Link>
               </li>
               <li>
                 <Link to="/about" className="transition hover:text-gold-light">
-                  About Us & Philosophy
+                  {t.nav.about}
                 </Link>
               </li>
               <li>
                 <Link to="/contact" className="transition hover:text-gold-light">
-                  Contact & Availability
+                  {t.nav.contact}
                 </Link>
               </li>
             </ul>
@@ -100,7 +101,7 @@ export const Footer: React.FC = () => {
           {/* Contact */}
           <div>
             <h3 className="font-display text-base font-semibold text-gold-light">
-              Enquiries (Placeholder)
+              {t.footer.enquiries}
             </h3>
             <ul className="mt-4 space-y-3 text-sm text-ivory-muted/80">
               <li className="flex items-start gap-2.5">
@@ -122,7 +123,7 @@ export const Footer: React.FC = () => {
               className="mt-5 inline-flex items-center gap-2 rounded-full border border-gold/40 bg-maroon/40 px-4 py-2 text-xs font-semibold text-gold-light transition hover:border-gold hover:bg-maroon"
             >
               <MessageCircle className="h-4 w-4" />
-              Message on WhatsApp
+              {t.footer.whatsappBtn}
             </button>
           </div>
         </div>
@@ -130,10 +131,11 @@ export const Footer: React.FC = () => {
         <div className="gold-divider my-10" />
 
         <div className="space-y-2 text-center text-xs leading-relaxed text-ivory-muted/60">
+          <p className="font-medium text-gold-light/90">{t.footer.whatsappNote}</p>
           <p>{businessConfig.dietaryDisclaimer}</p>
           <p>{businessConfig.notice}</p>
           <p className="pt-2 text-ivory-muted/50">
-            © {new Date().getFullYear()} {businessConfig.brandName}. Static GitHub Pages showroom.
+            © {new Date().getFullYear()} {businessConfig.brandName} ({businessConfig.brandShortName}).
           </p>
         </div>
       </div>

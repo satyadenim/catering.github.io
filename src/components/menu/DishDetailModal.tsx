@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { Flame, Info, Minus, Plus, X } from 'lucide-react';
+import { Flame, Info, Minus, Plus, Scale, X } from 'lucide-react';
 import type { Dish } from '@/types/catering';
 import { DietaryBadge } from '@/components/ui/DietaryBadge';
 import { SmartImage } from '@/components/ui/SmartImage';
 import { useCateringStore } from '@/stores/useCateringStore';
-import { estimateDishQuantity } from '@/utils/portions';
+import { useTranslation } from '@/hooks/useTranslation';
+import { estimateDishQuantity, formatPerPersonExample } from '@/utils/portions';
 import { formatUnitPrice } from '@/utils/pricing';
 import { businessConfig } from '@/config/business';
 
@@ -14,6 +15,7 @@ interface DishDetailModalProps {
 }
 
 export const DishDetailModal: React.FC<DishDetailModalProps> = ({ dish, onClose }) => {
+  const { t } = useTranslation();
   const guestCount = useCateringStore((s) => s.guestCount);
   const serviceStyle = useCateringStore((s) => s.eventDraft.serviceStyle);
   const aLaCarteItems = useCateringStore((s) => s.aLaCarteItems);
@@ -39,6 +41,7 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({ dish, onClose 
   if (!dish) return null;
 
   const est = estimateDishQuantity(dish, guestCount, serviceStyle, 1, multiplier);
+  const perPerson = formatPerPersonExample(dish);
 
   const handleSave = () => {
     addDish(dish.id, multiplier);
@@ -69,7 +72,7 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({ dish, onClose 
         <div className="grid md:grid-cols-2">
           <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[380px]">
             <SmartImage src={dish.image} alt={dish.name} className="h-full w-full" />
-            <div className="absolute inset-0 bg-gradient-to-t from-charcoal-deep/80 via-transparent to-transparent md:bg-gradient-to-r" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
           </div>
 
           <div className="flex flex-col justify-between p-6 sm:p-8">
@@ -88,7 +91,7 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({ dish, onClose 
 
               <div className="mt-5 grid grid-cols-2 gap-3 rounded-2xl border border-gold/15 bg-charcoal-deep/70 p-4 text-xs">
                 <div>
-                  <span className="text-ivory-muted/55">Pricing</span>
+                  <span className="text-ivory-muted/55">{t.menu.pricingLabel}</span>
                   <p className="mt-1 text-sm font-semibold text-gold-light">
                     {formatUnitPrice(dish.price, dish.pricingBasis)}
                   </p>
@@ -101,10 +104,15 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({ dish, onClose 
                   </p>
                 </div>
                 <div className="col-span-2 border-t border-gold/10 pt-3">
-                  <span className="text-ivory-muted/55">
-                    Estimated Quantity ({guestCount} guests, standalone course)
-                  </span>
-                  <p className="mt-1 text-sm font-semibold text-ivory">{est.displayText}</p>
+                  <p className="inline-flex items-center gap-1.5 text-ivory-muted/75">
+                    <Scale className="h-3.5 w-3.5 text-gold" />
+                    {t.menu.perPersonLabel}:{' '}
+                    <strong className="font-semibold text-ivory">{perPerson}</strong>
+                  </p>
+                  <p className="mt-1.5 text-ivory-muted/60">
+                    {t.menu.estTotalLabel} ({guestCount} {t.meter.guestsLabel}, standalone):
+                  </p>
+                  <p className="mt-0.5 text-base font-semibold text-saffron-warm">{est.displayText}</p>
                   {est.note && <p className="mt-0.5 text-[11px] text-ivory-muted/60">{est.note}</p>}
                 </div>
               </div>
@@ -145,7 +153,7 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({ dish, onClose 
 
             <div className="mt-6 flex flex-wrap gap-3">
               <button type="button" onClick={handleSave} className="btn-royal-gold flex-1">
-                {existing ? 'Update Menu Selection' : 'Add to Catering Menu'}
+                {existing ? 'Update Menu Selection' : t.menu.addToMenu}
               </button>
               {existing && (
                 <button

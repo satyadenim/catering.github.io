@@ -12,12 +12,13 @@ import {
   Sparkles,
   UtensilsCrossed,
 } from 'lucide-react';
-import { businessConfig } from '@/config/business';
 import { dishes } from '@/data/dishes';
 import { cateringPackages } from '@/data/packages';
 import { cateringServiceOfferings } from '@/data/services';
 import { useCateringStore } from '@/stores/useCateringStore';
 import { useReducedMotion, useWebGLSupport } from '@/hooks/useMotionAndWebGL';
+import { useTranslation } from '@/hooks/useTranslation';
+import { ShinyLogo3D } from '@/components/ui/ShinyLogo3D';
 import { OrnamentalHeading } from '@/components/ui/OrnamentalHeading';
 import { GuestVolumeMeter } from '@/components/ui/GuestVolumeMeter';
 import { DishCard } from '@/components/menu/DishCard';
@@ -31,6 +32,7 @@ gsap.registerPlugin(ScrollTrigger);
 const RoyalThaliScene = lazy(() => import('@/components/three/RoyalThaliScene'));
 
 export const HomePage: React.FC = () => {
+  const { t } = useTranslation();
   const containerRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
   const webglSupported = useWebGLSupport();
@@ -90,7 +92,7 @@ export const HomePage: React.FC = () => {
     <div ref={containerRef} className="-mt-20">
       {/* Cinematic Royal Hero with Interactive 3D Brass Thali */}
       <section className="relative min-h-[100svh] overflow-hidden bg-royal-radial pt-24 pb-16">
-        <div className="absolute inset-0 opacity-20">
+        <div className="hero-bg-photo absolute inset-0 opacity-20">
           <SmartImage
             src="./images/hero-feast.jpg"
             alt=""
@@ -102,39 +104,42 @@ export const HomePage: React.FC = () => {
 
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:pt-8">
           <div className="lg:col-span-6">
-            <p className="hero-reveal font-ornament text-sm font-semibold uppercase tracking-[0.28em] text-gold">
-              {businessConfig.brandTagline}
-            </p>
-            <h1 className="hero-reveal mt-4 font-display text-4xl font-semibold leading-[1.06] text-ivory sm:text-5xl lg:text-[3.75rem]">
-              {businessConfig.heroHeadline}
+            <div className="hero-reveal mb-5 flex items-center gap-4">
+              <ShinyLogo3D size="md" />
+              <p className="font-ornament text-sm font-semibold uppercase tracking-[0.22em] text-gold">
+                {t.hero.eyebrow}
+              </p>
+            </div>
+            <h1 className="hero-reveal font-display text-4xl font-semibold leading-[1.06] text-ivory sm:text-5xl lg:text-[3.5rem]">
+              {t.hero.headline}
             </h1>
             <p className="hero-reveal mt-5 max-w-xl text-base leading-relaxed text-ivory-muted/85 sm:text-lg">
-              {businessConfig.heroSubheadline}
+              {t.hero.subheadline}
             </p>
 
             <div className="hero-reveal mt-8 flex flex-wrap items-center gap-3.5">
               <Link to="/menu" className="btn-royal-gold">
-                {businessConfig.primaryCtaLabel}
+                {t.hero.primaryCta}
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link to="/builder" className="btn-royal-outline">
                 <Sparkles className="h-4 w-4 text-gold" />
-                {businessConfig.secondaryCtaLabel}
+                {t.hero.secondaryCta}
               </Link>
             </div>
 
             <div className="hero-reveal mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-gold/20 pt-6 text-left">
               <div>
-                <p className="font-display text-2xl font-semibold text-gold-light">60+</p>
-                <p className="mt-1 text-xs text-ivory-muted/70">Configurable Dishes</p>
+                <p className="font-display text-2xl font-semibold text-gold-light">{dishes.length}</p>
+                <p className="mt-1 text-xs text-ivory-muted/70">{t.hero.stat1Label}</p>
               </div>
               <div>
                 <p className="font-display text-2xl font-semibold text-gold-light">6</p>
-                <p className="mt-1 text-xs text-ivory-muted/70">Curated Packages</p>
+                <p className="mt-1 text-xs text-ivory-muted/70">{t.hero.stat2Label}</p>
               </div>
               <div>
-                <p className="font-display text-2xl font-semibold text-gold-light">₹ INR</p>
-                <p className="mt-1 text-xs text-ivory-muted/70">WhatsApp Quotes</p>
+                <p className="font-display text-2xl font-semibold text-gold-light">Kg / ₹</p>
+                <p className="mt-1 text-xs text-ivory-muted/70">{t.hero.stat3Label}</p>
               </div>
             </div>
           </div>
@@ -161,11 +166,10 @@ export const HomePage: React.FC = () => {
                 />
               )}
 
-              {/* Subtle 3D Interaction Bar */}
               <div className="pointer-events-none absolute inset-x-4 bottom-4 flex items-center justify-between gap-2">
                 <div className="royal-glass pointer-events-auto inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] text-ivory-muted">
                   <Rotate3d className="h-3.5 w-3.5 text-gold" />
-                  <span>{canRender3D ? 'Drag to rotate 3D Royal Thali' : 'Static hero view'}</span>
+                  <span>{canRender3D ? t.hero.dragHint : t.hero.staticHint}</span>
                 </div>
                 {canRender3D && (
                   <button
@@ -175,7 +179,7 @@ export const HomePage: React.FC = () => {
                     className="royal-glass pointer-events-auto inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] text-gold-light hover:border-gold"
                   >
                     {pause3D ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
-                    {pause3D ? 'Rotate' : 'Pause'}
+                    {pause3D ? t.hero.rotate : t.hero.pause}
                   </button>
                 )}
               </div>
@@ -188,9 +192,9 @@ export const HomePage: React.FC = () => {
       <section className="gsap-reveal border-y border-gold/15 bg-charcoal-soft py-16 sm:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <OrnamentalHeading
-            eyebrow="Smart Quantity Planning"
-            title="Scale Your Feast Instantly"
-            subtitle="Set your expected guest count once—every dish estimate, package sizing check, and cart summary updates in real time."
+            eyebrow={t.meter.eyebrow}
+            title={t.meter.title}
+            subtitle={t.meter.subtitle}
           />
 
           <div className="mt-10">
@@ -200,10 +204,10 @@ export const HomePage: React.FC = () => {
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs text-ivory-muted/75">
             <span className="inline-flex items-center gap-1.5">
               <Calculator className="h-3.5 w-3.5 text-gold" />
-              Course-sharing dilution prevents over-ordering multiple mains
+              {t.meter.sharingHint}
             </span>
             <Link to="/builder" className="font-semibold text-gold underline-offset-4 hover:underline">
-              Launch Full Menu Builder →
+              {t.meter.launchBuilder}
             </Link>
           </div>
         </div>
@@ -214,12 +218,12 @@ export const HomePage: React.FC = () => {
         <div className="flex flex-wrap items-end justify-between gap-6">
           <OrnamentalHeading
             align="left"
-            eyebrow="Curated Showroom"
-            title="Signature Indian Delicacies"
-            subtitle="Explore charcoal-smoked starters, heirloom gravies, saffron biryanis, and royal desserts crafted to be mixed à la carte."
+            eyebrow={t.home.dishesEyebrow}
+            title={t.home.dishesTitle}
+            subtitle={t.home.dishesSubtitle}
           />
           <Link to="/menu" className="btn-royal-outline shrink-0">
-            View Full Catalogue
+            {t.home.viewAllMenu}
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
@@ -241,9 +245,9 @@ export const HomePage: React.FC = () => {
       <section className="gsap-reveal border-y border-gold/15 bg-maroon-deep/25 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <OrnamentalHeading
-            eyebrow="Predefined Menus"
-            title="Royal Catering Packages"
-            subtitle="Start from a thoughtfully balanced celebration spread, then swap, add, or tailor dishes for your exact guest count."
+            eyebrow={t.home.pkgEyebrow}
+            title={t.home.pkgTitle}
+            subtitle={t.home.pkgSubtitle}
           />
 
           <div className="mt-12 grid gap-6 lg:grid-cols-3">
@@ -254,7 +258,7 @@ export const HomePage: React.FC = () => {
               >
                 <div className="relative aspect-[4/3]">
                   <SmartImage src={pkg.image} alt={pkg.name} className="h-full w-full" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-charcoal-deep via-charcoal-deep/20 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                   <span className="absolute left-4 top-4 rounded-full border border-gold/45 bg-charcoal/80 px-3 py-1 text-[11px] font-medium text-gold-light backdrop-blur-sm">
                     {pkg.dietaryBadge}
                   </span>
@@ -278,7 +282,7 @@ export const HomePage: React.FC = () => {
                   <div className="mt-6 flex items-center justify-between gap-3 pt-2">
                     <div>
                       <p className="text-[11px] text-ivory-muted/55">
-                        {pkg.minGuests}–{pkg.maxGuests.toLocaleString('en-IN')} guests
+                        {pkg.minGuests}–{pkg.maxGuests.toLocaleString('en-IN')} {t.meter.guestsLabel}
                       </p>
                       <p className="text-sm font-semibold text-gold-light">
                         {formatUnitPrice(pkg.pricePerGuest, 'guest')}
@@ -292,7 +296,7 @@ export const HomePage: React.FC = () => {
                       }}
                       className="btn-royal-gold py-2.5 text-xs"
                     >
-                      Select Package
+                      {t.home.selectPackage}
                     </button>
                   </div>
                 </div>
@@ -302,7 +306,7 @@ export const HomePage: React.FC = () => {
 
           <div className="mt-10 text-center">
             <Link to="/packages" className="btn-royal-outline">
-              Compare All 6 Packages
+              {t.home.comparePackages}
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -312,9 +316,9 @@ export const HomePage: React.FC = () => {
       {/* Catering Services Preview */}
       <section className="gsap-reveal mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <OrnamentalHeading
-          eyebrow="Hospitality Formats"
-          title="Crafted for Every Occasion"
-          subtitle="From multi-day wedding feasts and pooja lunches to punctual corporate banquets and live chaat evenings."
+          eyebrow={t.home.servicesEyebrow}
+          title={t.home.servicesTitle}
+          subtitle={t.home.servicesSubtitle}
         />
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -330,13 +334,13 @@ export const HomePage: React.FC = () => {
                   alt={srv.title}
                   className="h-full w-full transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-charcoal-deep via-charcoal-deep/55 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
               </div>
-              <div className="absolute inset-x-0 bottom-0 p-6">
+              <div className="photo-overlay-keep-light absolute inset-x-0 bottom-0 p-6">
                 <p className="font-ornament text-xs uppercase tracking-[0.2em] text-gold">
                   {srv.subtitle}
                 </p>
-                <h3 className="mt-1 font-display text-2xl font-semibold text-ivory">
+                <h3 className="mt-1 font-display text-2xl font-semibold text-white">
                   {srv.title}
                 </h3>
                 <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-ivory-muted/80">
@@ -352,9 +356,9 @@ export const HomePage: React.FC = () => {
       <section className="gsap-reveal ivory-panel mx-4 mb-20 overflow-hidden rounded-[2.5rem] px-6 py-16 sm:mx-6 sm:px-10 lg:mx-auto lg:max-w-7xl lg:px-14">
         <OrnamentalHeading
           light
-          eyebrow="How It Works"
-          title="From Inspiration to WhatsApp Quote"
-          subtitle="No account creation, no checkout traps—curate your feast and send a structured enquiry directly to our team."
+          eyebrow={t.home.howEyebrow}
+          title={t.home.howTitle}
+          subtitle={t.home.howSubtitle}
         />
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -363,25 +367,25 @@ export const HomePage: React.FC = () => {
               icon: UtensilsCrossed,
               step: '01',
               title: 'Select Feast',
-              desc: 'Pick a predefined package or hand-select à la carte dishes across 9 Indian categories.',
+              desc: 'Pick a ready package or hand-select dishes across 9 Indian categories.',
             },
             {
               icon: Calculator,
               step: '02',
               title: 'Dial Guest Count',
-              desc: 'Use the volume meter to calculate realistic, course-shared food estimates.',
+              desc: 'Volume meter se sabhi dishes ki Kg / Litre quantity automatically calculate karein.',
             },
             {
               icon: Sparkles,
               step: '03',
               title: 'Customize Details',
-              desc: 'Add Jain requests, spice notes, live chaat/tandoor counters, and service style.',
+              desc: 'Jain requests, spice notes, live chaat/tandoor counters aur service style add karein.',
             },
             {
               icon: MessageCircle,
               step: '04',
               title: 'Send on WhatsApp',
-              desc: 'Review your formatted summary and press Send in WhatsApp for availability & quote.',
+              desc: 'Formatted English summary review karein aur WhatsApp mein Send dabayein.',
             },
           ].map((item) => (
             <div
@@ -404,7 +408,7 @@ export const HomePage: React.FC = () => {
 
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <Link to="/builder" className="btn-royal-maroon">
-            Start Building Your Menu
+            {t.home.startBuilder}
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

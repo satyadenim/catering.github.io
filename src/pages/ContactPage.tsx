@@ -2,10 +2,14 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { businessConfig } from '@/config/business';
+import { useTranslation } from '@/hooks/useTranslation';
+import { ShinyLogo3D } from '@/components/ui/ShinyLogo3D';
 import { OrnamentalHeading } from '@/components/ui/OrnamentalHeading';
 import { openWhatsAppChat } from '@/utils/whatsapp';
 
 export const ContactPage: React.FC = () => {
+  const { t } = useTranslation();
+
   const handleDirectWhatsApp = () => {
     openWhatsAppChat(
       `Hello ${businessConfig.brandName},\nI would like to check catering availability and discuss menu options.`
@@ -16,19 +20,24 @@ export const ContactPage: React.FC = () => {
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       <OrnamentalHeading
         as="h1"
-        eyebrow="Direct Hospitality"
-        title="Contact & Enquiries"
-        subtitle="Connect directly via WhatsApp for availability checks, tasting requests, and customized event quotations."
+        eyebrow={t.contact.eyebrow}
+        title={t.contact.title}
+        subtitle={t.contact.subtitle}
       />
 
       <div className="mt-12 grid gap-6 md:grid-cols-2">
         <div className="royal-surface rounded-3xl p-7 sm:p-9">
-          <p className="font-ornament text-sm uppercase tracking-[0.22em] text-gold">
-            Placeholder Business Details
-          </p>
-          <h2 className="mt-1 font-display text-2xl font-semibold text-ivory">
-            {businessConfig.brandName}
-          </h2>
+          <div className="mb-5 flex items-center gap-3.5">
+            <ShinyLogo3D size="md" />
+            <div>
+              <p className="font-ornament text-sm uppercase tracking-[0.22em] text-gold">
+                {t.footer.enquiries}
+              </p>
+              <h2 className="font-display text-2xl font-semibold text-ivory">
+                {businessConfig.brandName}
+              </h2>
+            </div>
+          </div>
           <p className="mt-2 text-xs text-ivory-muted/70">
             Update these values in <code className="text-gold-light">src/config/business.ts</code>{' '}
             before launch.
@@ -70,16 +79,12 @@ export const ContactPage: React.FC = () => {
         <div className="ivory-panel flex flex-col justify-between rounded-3xl p-7 sm:p-9">
           <div>
             <p className="font-ornament text-sm font-semibold uppercase tracking-[0.22em] text-maroon">
-              Fastest Response
+              {t.contact.fastestEyebrow}
             </p>
             <h2 className="mt-2 font-display text-3xl font-semibold text-ink">
-              Start Your Enquiry on WhatsApp
+              {t.contact.fastestTitle}
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-              Already have a date or guest count in mind? Build your menu first so your WhatsApp
-              message automatically includes selected dishes, estimated quantities, and service
-              preferences.
-            </p>
+            <p className="mt-3 text-sm leading-relaxed text-ink-muted">{t.contact.fastestBody}</p>
           </div>
 
           <div className="mt-8 flex flex-col gap-3">
@@ -89,13 +94,13 @@ export const ContactPage: React.FC = () => {
               className="btn-royal-maroon w-full justify-center"
             >
               <MessageCircle className="h-4 w-4" />
-              Chat Directly on WhatsApp
+              {t.contact.chatWhatsapp}
             </button>
             <Link
               to="/builder"
               className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-maroon/35 px-6 py-3 text-sm font-semibold text-maroon transition hover:bg-maroon/10"
             >
-              Build Menu Before Enquiring
+              {t.contact.buildFirst}
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

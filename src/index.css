@@ -16,28 +16,41 @@
     scroll-behavior: smooth;
     background-color: #121212;
     color: #fff9ef;
-    font-family: Inter, system-ui, -apple-system, sans-serif;
+    font-family: Inter, 'Noto Sans Devanagari', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  html.light {
+    background-color: #fff9ef;
+    color: #242424;
+    color-scheme: light;
+  }
+
+  html.dark {
+    background-color: #121212;
+    color: #fff9ef;
+    color-scheme: dark;
   }
 
   body {
     overflow-x: hidden;
-    background-color: #121212;
-    color: #fff9ef;
+    background-color: inherit;
+    color: inherit;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: 'Playfair Display', 'Noto Sans Devanagari', 'Noto Sans Telugu', Georgia, serif;
     letter-spacing: -0.015em;
   }
 }
 
 @layer components {
   .font-ornament {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: 'Cormorant Garamond', 'Noto Sans Devanagari', 'Noto Sans Telugu', Georgia, serif;
   }
 
   .gold-divider {
@@ -53,15 +66,15 @@
   }
 
   .royal-glass {
-    background: rgba(24, 21, 21, 0.72);
+    background: rgba(24, 21, 21, 0.78);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(212, 175, 55, 0.18);
+    border: 1px solid rgba(212, 175, 55, 0.22);
   }
 
   .royal-surface {
     background: linear-gradient(160deg, #1b1716 0%, #141111 100%);
-    border: 1px solid rgba(212, 175, 55, 0.16);
+    border: 1px solid rgba(212, 175, 55, 0.18);
     box-shadow: 0 24px 55px -24px rgba(0, 0, 0, 0.75);
   }
 
@@ -133,6 +146,226 @@
   }
 }
 
+/* =====================================================================
+   LUXURY LIGHT MODE (Warm Ivory #FFF9EF / Royal Maroon #521C27 / Ink)
+   Activated when user toggles Light Mode on (html.light)
+   ===================================================================== */
+html.light body,
+html.light .bg-charcoal {
+  background-color: #fff9ef !important;
+  color: #242424 !important;
+}
+
+html.light .bg-royal-radial {
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    rgba(230, 155, 53, 0.18) 0%,
+    rgba(255, 249, 239, 0.96) 60%,
+    #f6ebd6 100%
+  ) !important;
+}
+
+html.light .bg-charcoal-soft,
+html.light .bg-maroon-deep\/25 {
+  background-color: #f6ede0 !important;
+}
+
+html.light .bg-charcoal-deep,
+html.light .bg-charcoal-deep\/95,
+html.light .bg-charcoal-deep\/92,
+html.light .bg-charcoal-deep\/90,
+html.light .bg-charcoal-deep\/85,
+html.light .bg-charcoal-deep\/80,
+html.light .bg-charcoal-deep\/75,
+html.light .bg-charcoal-deep\/70,
+html.light .bg-charcoal-deep\/65,
+html.light .bg-charcoal-deep\/60,
+html.light .bg-charcoal-deep\/55,
+html.light .bg-charcoal-deep\/40 {
+  background-color: rgba(255, 250, 241, 0.96) !important;
+}
+
+html.light .bg-charcoal-card,
+html.light .bg-charcoal-card\/95 {
+  background-color: #ffffff !important;
+}
+
+html.light .bg-maroon-deep\/35 {
+  background-color: #f4e7e2 !important;
+}
+
+html.light .bg-maroon\/25,
+html.light .bg-maroon\/20,
+html.light .bg-maroon\/40,
+html.light .bg-maroon\/45 {
+  background-color: rgba(82, 28, 39, 0.08) !important;
+}
+
+html.light .royal-surface {
+  background: linear-gradient(160deg, #ffffff 0%, #fbf5e8 100%) !important;
+  border-color: rgba(168, 137, 45, 0.34) !important;
+  box-shadow: 0 18px 42px -22px rgba(82, 28, 39, 0.22) !important;
+}
+
+html.light .royal-glass {
+  background: rgba(255, 250, 241, 0.88) !important;
+  border-color: rgba(168, 137, 45, 0.36) !important;
+}
+
+html.light header {
+  background: rgba(255, 249, 239, 0.92) !important;
+  border-bottom: 1px solid rgba(168, 137, 45, 0.26) !important;
+}
+
+html.light .text-ivory {
+  color: #242424 !important;
+}
+
+html.light .text-ivory-muted,
+html.light .text-ivory-muted\/90,
+html.light .text-ivory-muted\/85,
+html.light .text-ivory-muted\/80,
+html.light .text-ivory-muted\/75,
+html.light .text-ivory-muted\/70,
+html.light .text-ivory-muted\/65,
+html.light .text-ivory-muted\/60,
+html.light .text-ivory-muted\/55,
+html.light .text-ivory-muted\/50 {
+  color: #544a42 !important;
+}
+
+html.light .text-gold-light {
+  color: #7c5812 !important;
+}
+
+html.light .text-gold,
+html.light .text-gold\/80,
+html.light .text-gold\/75 {
+  color: #8b6516 !important;
+}
+
+html.light .text-saffron-warm,
+html.light .text-saffron-warm\/90 {
+  color: #a65c11 !important;
+}
+
+html.light .btn-royal-gold {
+  background-color: #521c27 !important;
+  color: #fff9ef !important;
+}
+
+html.light .btn-royal-gold:hover {
+  background-color: #6b2432 !important;
+}
+
+html.light .btn-royal-outline {
+  border-color: rgba(82, 28, 39, 0.4) !important;
+  background-color: rgba(255, 255, 255, 0.85) !important;
+  color: #521c27 !important;
+}
+
+html.light .btn-royal-outline:hover {
+  border-color: #521c27 !important;
+  background-color: rgba(82, 28, 39, 0.08) !important;
+}
+
+html.light .input-royal {
+  background-color: #ffffff !important;
+  border-color: rgba(168, 137, 45, 0.45) !important;
+  color: #242424 !important;
+  color-scheme: light !important;
+}
+
+html.light .input-royal::placeholder {
+  color: #8f8479 !important;
+}
+
+html.light select.input-royal option {
+  background-color: #fff9ef !important;
+  color: #242424 !important;
+}
+
+/* Keep badges overlaid on dark photos crisp even in light mode */
+html.light .photo-overlay-keep-light {
+  color: #fff9ef !important;
+}
+
+html.light .photo-overlay-keep-light .text-gold {
+  color: #f0d98a !important;
+}
+
+html.light .photo-overlay-keep-light .text-ivory-muted\/80 {
+  color: #efe4d0 !important;
+}
+
+html.light .bg-charcoal\/80,
+html.light .bg-charcoal\/85 {
+  background-color: rgba(18, 18, 18, 0.82) !important;
+  color: #fff9ef !important;
+}
+
+html.light .bg-charcoal\/80 .text-gold-light,
+html.light .bg-charcoal\/85 .text-gold-light {
+  color: #f0d98a !important;
+}
+
+html.light .bg-charcoal\/80 .text-saffron-warm,
+html.light .bg-charcoal\/85 .text-saffron-warm {
+  color: #f5b961 !important;
+}
+
+html.light .bg-ivory\/10 {
+  background-color: rgba(82, 28, 39, 0.12) !important;
+}
+
+html.light .border-ivory\/15,
+html.light .border-ivory\/10,
+html.light .border-ivory\/20 {
+  border-color: rgba(82, 28, 39, 0.18) !important;
+}
+
+html.light footer {
+  background-color: #f4ead9 !important;
+  border-top-color: rgba(168, 137, 45, 0.35) !important;
+}
+
+/* Keep hero backdrop image subtle on light mode */
+html.light .hero-bg-photo {
+  opacity: 0.1 !important;
+}
+
+/* Keep text inside active gold pills crisp */
+html.light .bg-gold {
+  color: #1c1814 !important;
+}
+
+html.light .bg-maroon {
+  color: #fff9ef !important;
+}
+
+html.light .bg-maroon .text-gold-light,
+html.light .bg-maroon\/65 .text-gold-light,
+html.light .bg-maroon\/70 .text-gold-light {
+  color: #f5df97 !important;
+}
+
+html.light .bg-maroon\/65,
+html.light .bg-maroon\/70 {
+  background-color: #521c27 !important;
+  color: #fff9ef !important;
+}
+
+html.light .border-gold\/25.bg-emerald-950\/75,
+html.light .bg-emerald-950\/75 {
+  background-color: rgba(6, 78, 59, 0.92) !important;
+  color: #ecfdf5 !important;
+}
+
+html.light .bg-rose-950\/75 {
+  background-color: rgba(136, 19, 55, 0.92) !important;
+  color: #fff1f2 !important;
+}
+
 /* Custom subtle scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
@@ -143,9 +376,17 @@
   background: #121212;
 }
 
+html.light ::-webkit-scrollbar-track {
+  background: #f5ebd9;
+}
+
 ::-webkit-scrollbar-thumb {
   background: #3d3124;
   border-radius: 999px;
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background: #b9974d;
 }
 
 ::-webkit-scrollbar-thumb:hover {

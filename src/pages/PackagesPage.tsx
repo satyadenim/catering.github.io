@@ -4,6 +4,7 @@ import { ArrowRight, Check, RefreshCw, SlidersHorizontal, Trash2, Users } from '
 import { cateringPackages } from '@/data/packages';
 import { dishById, dishes } from '@/data/dishes';
 import { useCateringStore } from '@/stores/useCateringStore';
+import { useTranslation } from '@/hooks/useTranslation';
 import { OrnamentalHeading } from '@/components/ui/OrnamentalHeading';
 import { SmartImage } from '@/components/ui/SmartImage';
 import { DietaryBadge } from '@/components/ui/DietaryBadge';
@@ -12,6 +13,7 @@ import { cn } from '@/utils/cn';
 import type { CateringPackage } from '@/types/catering';
 
 export const PackagesPage: React.FC = () => {
+  const { t } = useTranslation();
   const guestCount = useCateringStore((s) => s.guestCount);
   const selectedPackageId = useCateringStore((s) => s.selectedPackageId);
   const packageCustomization = useCateringStore((s) => s.packageCustomization);
@@ -35,9 +37,9 @@ export const PackagesPage: React.FC = () => {
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       <OrnamentalHeading
         as="h1"
-        eyebrow="Curated Celebrations"
-        title="Predefined Catering Packages"
-        subtitle="Six demonstration menus designed to streamline weddings, poojas, corporate lunches, and intimate dinners. Prices remain editable in src/data/packages.ts."
+        eyebrow={t.packages.eyebrow}
+        title={t.packages.title}
+        subtitle={t.packages.subtitle}
       />
 
       <div className="mt-12 grid gap-7 lg:grid-cols-2">
@@ -56,7 +58,7 @@ export const PackagesPage: React.FC = () => {
               <div className="grid sm:grid-cols-5">
                 <div className="relative aspect-[4/3] sm:col-span-2 sm:aspect-auto">
                   <SmartImage src={pkg.image} alt={pkg.name} className="h-full w-full" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-charcoal-deep/75 via-transparent to-transparent sm:bg-gradient-to-r" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
                   <span className="absolute left-3 top-3 rounded-full border border-gold/45 bg-charcoal/85 px-2.5 py-0.5 text-[10px] font-medium text-gold-light">
                     {pkg.dietaryBadge}
                   </span>
@@ -72,7 +74,7 @@ export const PackagesPage: React.FC = () => {
                     </div>
                     {isSelected && (
                       <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-gold px-2.5 py-1 text-[10px] font-bold uppercase text-charcoal">
-                        <Check className="h-3 w-3" /> Selected
+                        <Check className="h-3 w-3" /> {t.packages.selectedBadge}
                       </span>
                     )}
                   </div>
@@ -93,7 +95,7 @@ export const PackagesPage: React.FC = () => {
                   <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-gold/10 pt-3 text-xs">
                     <span className="inline-flex items-center gap-1.5 text-ivory-muted/75">
                       <Users className="h-3.5 w-3.5 text-gold" />
-                      {pkg.minGuests}–{pkg.maxGuests.toLocaleString('en-IN')} guests
+                      {pkg.minGuests}–{pkg.maxGuests.toLocaleString('en-IN')} {t.packages.guestsRange}
                     </span>
                     <span className="font-semibold text-gold-light">
                       {formatUnitPrice(pkg.pricePerGuest, 'guest')}
@@ -117,7 +119,7 @@ export const PackagesPage: React.FC = () => {
                       }}
                       className="btn-royal-gold flex-1 py-2.5 text-xs"
                     >
-                      {isSelected ? 'Selected in Cart' : 'Choose Package'}
+                      {isSelected ? t.packages.selectedBtn : t.packages.choose}
                     </button>
                     <button
                       type="button"
@@ -125,7 +127,7 @@ export const PackagesPage: React.FC = () => {
                       className="btn-royal-outline py-2.5 text-xs"
                     >
                       <SlidersHorizontal className="h-3.5 w-3.5" />
-                      Customize
+                      {t.packages.customize}
                     </button>
                   </div>
                 </div>

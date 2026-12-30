@@ -47,9 +47,32 @@ function roundToPrecision(value: number, unit: MeasurementUnit, batchSize?: numb
     return Math.ceil(value / batchSize) * batchSize;
   }
   if (unit === 'kg' || unit === 'litres') {
-    return Math.ceil(value * 2) / 2; // round up to nearest 0.5 kg / litre
+    return Math.ceil(value * 2) / 2; // round up cleanly to nearest 0.5 kg / litre
   }
   return Math.ceil(value);
+}
+
+/**
+ * Returns a practical, human-readable per-person example string for the menu page.
+ * Example: "100 g / person (0.10 kg)" or "150 ml / person (0.15 L)".
+ */
+export function formatPerPersonExample(dish: Dish): string {
+  const { perGuest, unit, unreliableEstimate } = dish.portionRule;
+  if (unreliableEstimate) {
+    return 'Live counter — confirm qty';
+  }
+  if (unit === 'kg') {
+    const grams = Math.round(perGuest * 1000);
+    return `${grams} g / person (${perGuest.toFixed(2)} kg)`;
+  }
+  if (unit === 'litres') {
+    const ml = Math.round(perGuest * 1000);
+    return `${ml} ml / person (${perGuest.toFixed(2)} L)`;
+  }
+  if (unit === 'pieces') {
+    return `~${perGuest} pcs / person`;
+  }
+  return `${perGuest} ${unit} / person`;
 }
 
 export function estimateDishQuantity(

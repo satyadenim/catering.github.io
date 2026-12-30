@@ -1,9 +1,11 @@
 import React from 'react';
-import { Check, Flame, Plus } from 'lucide-react';
+import { Check, Flame, Plus, Scale } from 'lucide-react';
 import type { Dish } from '@/types/catering';
 import { DietaryBadge } from '@/components/ui/DietaryBadge';
 import { SmartImage } from '@/components/ui/SmartImage';
 import { formatUnitPrice } from '@/utils/pricing';
+import { formatPerPersonExample } from '@/utils/portions';
+import { useTranslation } from '@/hooks/useTranslation';
 import { cn } from '@/utils/cn';
 
 interface DishCardProps {
@@ -21,10 +23,12 @@ export const DishCard: React.FC<DishCardProps> = ({
   onOpenDetail,
   estimatedQtyLabel,
 }) => {
+  const { t } = useTranslation();
   const priceLabel = formatUnitPrice(dish.price, dish.pricingBasis);
+  const perPersonExample = formatPerPersonExample(dish);
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-gold/15 bg-charcoal-card/95 transition-all duration-300 hover:-translate-y-1 hover:border-gold/40 hover:shadow-royal">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-gold/20 bg-charcoal-card/95 transition-all duration-300 hover:-translate-y-1 hover:border-gold/45 hover:shadow-royal">
       <button
         type="button"
         onClick={() => onOpenDetail(dish)}
@@ -36,7 +40,7 @@ export const DishCard: React.FC<DishCardProps> = ({
           alt={dish.name}
           className="h-full w-full transition-transform duration-500 group-hover:scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-charcoal-card via-transparent to-charcoal/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/25" />
         <div className="absolute left-3 top-3">
           <DietaryBadge dietary={dish.dietary} jainOptionAvailable={dish.jainOptionAvailable} compact />
         </div>
@@ -67,15 +71,27 @@ export const DishCard: React.FC<DishCardProps> = ({
           {dish.description}
         </p>
 
-        {estimatedQtyLabel && (
-          <p className="mt-3 text-xs text-saffron-warm/90">
-            Est. for guests: <span className="font-medium">{estimatedQtyLabel}</span>
+        {/* Per-person Kg/g example + guest estimate */}
+        <div className="mt-3 space-y-1 rounded-xl border border-gold/15 bg-charcoal-deep/60 px-3 py-2 text-xs">
+          <p className="inline-flex items-center gap-1.5 text-ivory-muted/85">
+            <Scale className="h-3.5 w-3.5 shrink-0 text-gold" />
+            <span>
+              {t.menu.perPersonLabel}:{' '}
+              <strong className="font-semibold text-ivory">{perPersonExample}</strong>
+            </span>
           </p>
-        )}
+          {estimatedQtyLabel && (
+            <p className="pl-5 text-saffron-warm/90">
+              {t.menu.estTotalLabel}: <strong className="font-semibold">{estimatedQtyLabel}</strong>
+            </p>
+          )}
+        </div>
 
-        <div className="mt-4 flex items-center justify-between gap-3 border-t border-gold/10 pt-3.5">
+        <div className="mt-4 flex items-center justify-between gap-3 border-t border-gold/15 pt-3.5">
           <div>
-            <p className="text-[11px] uppercase tracking-wider text-ivory-muted/55">Pricing</p>
+            <p className="text-[11px] uppercase tracking-wider text-ivory-muted/55">
+              {t.menu.pricingLabel}
+            </p>
             <p className="text-sm font-semibold text-gold-light">{priceLabel}</p>
           </div>
 
@@ -92,12 +108,12 @@ export const DishCard: React.FC<DishCardProps> = ({
             {isSelected ? (
               <>
                 <Check className="h-3.5 w-3.5" />
-                In Menu
+                {t.menu.inMenu}
               </>
             ) : (
               <>
                 <Plus className="h-3.5 w-3.5" />
-                Add to Menu
+                {t.menu.addToMenu}
               </>
             )}
           </button>

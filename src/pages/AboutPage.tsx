@@ -2,45 +2,49 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Flame, HeartHandshake, Scale, Sparkles } from 'lucide-react';
 import { businessConfig } from '@/config/business';
+import { useTranslation } from '@/hooks/useTranslation';
+import { ShinyLogo3D } from '@/components/ui/ShinyLogo3D';
 import { OrnamentalHeading } from '@/components/ui/OrnamentalHeading';
 import { SmartImage } from '@/components/ui/SmartImage';
 
 export const AboutPage: React.FC = () => {
+  const { t } = useTranslation();
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <div className="mb-6 flex justify-center">
+        <ShinyLogo3D size="hero" />
+      </div>
       <OrnamentalHeading
         as="h1"
-        eyebrow="Our Philosophy"
-        title={`About ${businessConfig.brandName}`}
-        subtitle="A digital catering showroom crafted around regional Indian flavours, thoughtful portion planning, and transparent hospitality."
+        eyebrow={t.about.eyebrow}
+        title={t.about.title}
+        subtitle={t.about.subtitle}
       />
 
       <div className="royal-surface mt-12 overflow-hidden rounded-3xl lg:grid lg:grid-cols-12">
         <div className="relative aspect-[4/3] lg:col-span-6 lg:aspect-auto">
           <SmartImage
             src="./images/hero-feast.jpg"
-            alt="Royal Indian banquet spread"
+            alt="Shree Balaji Caterers banquet spread"
             className="h-full w-full"
           />
         </div>
         <div className="flex flex-col justify-center p-6 sm:p-10 lg:col-span-6">
           <p className="font-ornament text-sm uppercase tracking-[0.24em] text-gold">
-            Culinary Ethos
+            {t.about.ethosEyebrow}
           </p>
           <h2 className="mt-2 font-display text-3xl font-semibold text-ivory">
-            Honouring Tradition with Modern Precision
+            {t.about.ethosTitle}
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-ivory-muted/85 sm:text-base">
-            Every celebration deserves food presented with dignity—slow-simmered gravies, fragrant
-            aged basmati sealed under dum, blistered tandoori breads, and welcoming mithai that
-            brings families together around the table.
+            {t.about.ethosBody}
           </p>
           <p className="mt-3 rounded-2xl border border-gold/20 bg-maroon/20 p-4 text-xs leading-relaxed text-ivory-muted/75">
-            Editable placeholder section: replace this introduction with your kitchen&apos;s true
-            origin story, chef team profile, and verified food-safety registrations inside{' '}
-            <code className="text-gold-light">src/pages/AboutPage.tsx</code> and{' '}
-            <code className="text-gold-light">src/config/business.ts</code>. No fictional history,
-            awards, certifications, or testimonials are published here.
+            Editable placeholder section: replace this introduction with{' '}
+            {businessConfig.brandName}&apos;s true story, chef team profile, and verified
+            registrations inside <code className="text-gold-light">src/pages/AboutPage.tsx</code>{' '}
+            and <code className="text-gold-light">src/config/business.ts</code>.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link to="/builder" className="btn-royal-gold">

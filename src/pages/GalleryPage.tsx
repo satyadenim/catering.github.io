@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
 import { galleryItems } from '@/data/services';
+import { useTranslation } from '@/hooks/useTranslation';
 import { OrnamentalHeading } from '@/components/ui/OrnamentalHeading';
 import { SmartImage } from '@/components/ui/SmartImage';
 import { cn } from '@/utils/cn';
@@ -9,6 +10,7 @@ import type { GalleryItem } from '@/types/catering';
 const CATEGORIES = ['All', 'Feast', 'Starters', 'Mains', 'Biryani', 'Breads', 'Chaat & Live', 'Desserts', 'Beverages'] as const;
 
 export const GalleryPage: React.FC = () => {
+  const { t } = useTranslation();
   const [filter, setFilter] = useState<(typeof CATEGORIES)[number]>('All');
   const [active, setActive] = useState<GalleryItem | null>(null);
 
@@ -27,9 +29,9 @@ export const GalleryPage: React.FC = () => {
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       <OrnamentalHeading
         as="h1"
-        eyebrow="Visual Showcase"
-        title="Culinary Gallery"
-        subtitle="Glimpses of our brass presentations, tandoori platters, copper biryani handis, chaat stations, and royal mithai displays."
+        eyebrow={t.gallery.eyebrow}
+        title={t.gallery.title}
+        subtitle={t.gallery.subtitle}
       />
 
       <div className="mt-10 flex flex-wrap justify-center gap-2">
@@ -64,13 +66,13 @@ export const GalleryPage: React.FC = () => {
                 alt={item.title}
                 className="h-full w-full transition-transform duration-500 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-charcoal-deep via-charcoal-deep/15 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
             </div>
-            <div className="absolute inset-x-0 bottom-0 p-5">
+            <div className="photo-overlay-keep-light absolute inset-x-0 bottom-0 p-5">
               <p className="font-ornament text-xs uppercase tracking-[0.2em] text-gold">
                 {item.category}
               </p>
-              <h2 className="mt-1 font-display text-xl font-semibold text-ivory">{item.title}</h2>
+              <h2 className="mt-1 font-display text-xl font-semibold text-white">{item.title}</h2>
             </div>
           </button>
         ))}

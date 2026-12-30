@@ -57,11 +57,16 @@ export default {
       animation: {
         'float-slow': 'floatSlow 7s ease-in-out infinite',
         'spin-ultra-slow': 'spin 60s linear infinite',
+        'logo-shine': 'logoShine 4.5s ease-in-out infinite',
       },
       keyframes: {
         floatSlow: {
           '0%, 100%': { transform: 'translateY(0px)' },
           '50%': { transform: 'translateY(-10px)' },
+        },
+        logoShine: {
+          '0%, 60%': { transform: 'translateX(-120%) skewX(-20deg)' },
+          '100%': { transform: 'translateX(180%) skewX(-20deg)' },
         },
       },
     },

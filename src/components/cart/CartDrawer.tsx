@@ -4,11 +4,13 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, MessageCircle, ShoppingBag, Trash2, Users, X } from 'lucide-react';
 import { useCateringStore } from '@/stores/useCateringStore';
 import { useCartCalculations } from '@/hooks/useCartCalculations';
+import { useTranslation } from '@/hooks/useTranslation';
 import { pricingSettings } from '@/config/pricingSettings';
 import { formatUnitPrice } from '@/utils/pricing';
 import { DietaryBadge } from '@/components/ui/DietaryBadge';
 
 export const CartDrawer: React.FC = () => {
+  const { t } = useTranslation();
   const open = useCateringStore((s) => s.cartDrawerOpen);
   const setOpen = useCateringStore((s) => s.setCartDrawerOpen);
   const setGuestCount = useCateringStore((s) => s.setGuestCount);
@@ -66,10 +68,10 @@ export const CartDrawer: React.FC = () => {
                 <ShoppingBag className="h-5 w-5 text-gold" />
                 <div>
                   <h2 className="font-display text-xl font-semibold text-ivory">
-                    Catering Selection
+                    {t.cart.drawerTitle}
                   </h2>
                   <p className="text-xs text-ivory-muted/65">
-                    {totalCount} selected item{totalCount === 1 ? '' : 's'}
+                    {totalCount} {t.cart.selectedItems}
                   </p>
                 </div>
               </div>
@@ -83,11 +85,10 @@ export const CartDrawer: React.FC = () => {
               </button>
             </div>
 
-            {/* Guest Count Sync */}
             <div className="flex items-center justify-between border-b border-gold/15 bg-maroon-deep/35 px-5 py-3">
               <span className="inline-flex items-center gap-2 text-xs font-medium text-ivory-muted">
                 <Users className="h-4 w-4 text-gold" />
-                Guests for Estimate
+                {t.cart.guestsForEstimate}
               </span>
               <input
                 type="number"
@@ -110,25 +111,22 @@ export const CartDrawer: React.FC = () => {
                   <div className="flex h-16 w-16 items-center justify-center rounded-full border border-gold/25 bg-maroon/25 text-gold">
                     <ShoppingBag className="h-7 w-7" />
                   </div>
-                  <h3 className="mt-4 font-display text-xl text-ivory">Your menu is empty</h3>
-                  <p className="mt-2 max-w-xs text-sm text-ivory-muted/70">
-                    Explore our à la carte Indian dishes or choose a predefined catering package to
-                    calculate guest quantities and request a WhatsApp quote.
-                  </p>
+                  <h3 className="mt-4 font-display text-xl text-ivory">{t.cart.emptyTitle}</h3>
+                  <p className="mt-2 max-w-xs text-sm text-ivory-muted/70">{t.cart.emptyDesc}</p>
                   <div className="mt-6 flex flex-wrap justify-center gap-3">
                     <Link
                       to="/menu"
                       onClick={() => setOpen(false)}
                       className="btn-royal-gold py-2.5 text-xs"
                     >
-                      Explore Menu
+                      {t.nav.menu}
                     </Link>
                     <Link
                       to="/builder"
                       onClick={() => setOpen(false)}
                       className="btn-royal-outline py-2.5 text-xs"
                     >
-                      Build Menu
+                      {t.nav.builder}
                     </Link>
                   </div>
                 </div>
@@ -139,7 +137,7 @@ export const CartDrawer: React.FC = () => {
                       <div className="flex items-start justify-between gap-2">
                         <div>
                           <p className="text-[10px] uppercase tracking-[0.2em] text-gold">
-                            Catering Package
+                            Package
                           </p>
                           <h3 className="font-display text-lg font-semibold text-ivory">
                             {selectedPackage.name}
@@ -162,9 +160,6 @@ export const CartDrawer: React.FC = () => {
                           {customizationNotes.slice(0, 4).map((note) => (
                             <li key={note}>• {note}</li>
                           ))}
-                          {customizationNotes.length > 4 && (
-                            <li>• +{customizationNotes.length - 4} more customizations</li>
-                          )}
                         </ul>
                       )}
                     </div>
@@ -184,15 +179,13 @@ export const CartDrawer: React.FC = () => {
                               className="flex items-start justify-between gap-3 rounded-xl border border-gold/15 bg-charcoal-card p-3"
                             >
                               <div className="min-w-0 flex-1">
-                                <div className="flex items-center gap-2">
-                                  <p className="truncate text-sm font-medium text-ivory">
-                                    {dish.name}
-                                  </p>
-                                </div>
+                                <p className="truncate text-sm font-medium text-ivory">
+                                  {dish.name}
+                                </p>
                                 <div className="mt-1">
                                   <DietaryBadge dietary={dish.dietary} compact />
                                 </div>
-                                <p className="mt-1.5 text-[11px] text-saffron-warm">
+                                <p className="mt-1.5 text-[11px] font-medium text-saffron-warm">
                                   {qty?.displayText ?? 'Quantity to Be Confirmed by Caterer'}
                                 </p>
                               </div>
@@ -249,13 +242,16 @@ export const CartDrawer: React.FC = () => {
               <div className="border-t border-gold/20 bg-charcoal-card px-5 py-4">
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="text-xs uppercase tracking-[0.18em] text-ivory-muted/75">
-                    Estimated Total
+                    {t.cart.estimatedTotal}
                   </span>
                   <span className="font-display text-xl font-semibold text-gold-light">
                     {totals.displayTotal}
                   </span>
                 </div>
-                <p className="mt-1.5 text-[10px] leading-relaxed text-ivory-muted/60">
+                <p className="mt-1.5 text-[10px] font-medium text-gold-light/90">
+                  {t.cart.whatsappEnglishNote}
+                </p>
+                <p className="mt-1 text-[10px] leading-relaxed text-ivory-muted/60">
                   {pricingSettings.estimateDisclaimer}
                 </p>
 
@@ -266,7 +262,7 @@ export const CartDrawer: React.FC = () => {
                     className="btn-royal-gold w-full justify-center py-3"
                   >
                     <MessageCircle className="h-4 w-4" />
-                    Proceed to WhatsApp Enquiry
+                    {t.cart.proceedWhatsapp}
                   </Link>
                   <div className="grid grid-cols-2 gap-2">
                     <Link
@@ -274,7 +270,7 @@ export const CartDrawer: React.FC = () => {
                       onClick={() => setOpen(false)}
                       className="btn-royal-outline py-2 text-xs"
                     >
-                      Full Cart
+                      {t.cart.fullCart}
                       <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                     <button
@@ -282,7 +278,7 @@ export const CartDrawer: React.FC = () => {
                       onClick={clearCart}
                       className="rounded-full border border-ivory/15 py-2 text-xs text-ivory-muted/75 transition hover:border-rose-400/50 hover:text-rose-200"
                     >
-                      Clear Menu
+                      {t.cart.clearMenu}
                     </button>
                   </div>
                 </div>

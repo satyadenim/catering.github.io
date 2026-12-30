@@ -1,16 +1,18 @@
-# Raj Darbar Catering — Static 3D Indian Catering Showroom
+# Shree Balaji Caterers (SBC) — Static 3D Indian Catering Showroom
 
-A luxury, fully static Indian catering website built with **React, TypeScript, Vite, Tailwind CSS, Three.js / React Three Fiber, Drei, GSAP, Motion, Zustand, React Hook Form + Zod, and Vitest**. Designed for zero-backend hosting on **GitHub Pages** with **INR (`₹`)** estimate formatting and **WhatsApp Click-to-Chat** enquiries.
+A luxury, fully static Indian catering website built with **React, TypeScript, Vite, Tailwind CSS, Three.js / React Three Fiber, Drei, GSAP, Motion, Zustand, React Hook Form + Zod, and Vitest**. Designed for zero-backend hosting on **GitHub Pages** with **INR (`₹`)** estimate formatting and **English WhatsApp Click-to-Chat** enquiries.
 
 ## Key Features
 
+- **Shiny 3D SBC Logo Medallion**: Interactive perspective-tilt metallic 3D rendering of the Shree Balaji Caterers (`SBC`) logo with subtle specular shine.
+- **Dark / Light Mode Toggle**: Switch seamlessly between **Midnight Charcoal** (dark) and **Warm Ivory** (daylight light mode) with `localStorage` persistence.
+- **Hinglish & Multi-Language Switcher**: Friendly Hinglish default plus instant switching to **Hindi (हिन्दी)**, **Marathi (मराठी)**, and **Telugu (తెలుగు)** — while **WhatsApp enquiries always stay in English**.
 - **Interactive 3D Royal Brass Thali Hero**: Lazy-loaded Three.js / React Three Fiber centerpiece with hammered brass platter, floating copper handi lid, 6 katori bowls, golden spice embers, hover/pause controls, and graceful WebGL / reduced-motion static fallback.
-- **Complete Indian Food Catalogue**: 60+ editable dishes across Vegetarian Starters, Non-Veg Starters, Veg Mains, Non-Veg Mains, Rice & Biryani, Indian Breads, Chaat & Live Counters, Desserts, and Beverages with live search, dietary, Jain-option, course, and regional cuisine filters.
-- **Signature Guest Volume Meter**: Equalizer-style horizontal slider (`10`–`2,000` guests, step `10`) with steppers, numeric input, and quick presets synchronized across the app.
-- **Course-Sharing Quantity Calculator**: Automatically applies dilution factors when multiple dishes share the same course, service-style multipliers, safety buffers, batch rounding, and `Quantity to Be Confirmed by Caterer` fallback for unpredictable live counters.
+- **Kg / Litre Quantity Calculator + Per-Person Guide**: All 88 dishes estimate cleanly in **kg / litres** (no massive piece counts like `~3470 pieces`) with per-person examples (e.g., `80 g / person (0.08 kg)`), course-sharing dilution factors, buffers, and `Quantity to Be Confirmed by Caterer` fallback for unpredictable live counters.
+- **Complete Indian Food Catalogue & Dish-Matched Photos**: Searchable, filterable catalogue with Vegetarian, Non-Veg, Jain-option, course, and regional cuisine filters using dish-matched photography crops.
 - **6 Predefined Catering Packages**: Classic Vegetarian, Premium Vegetarian, Royal Non-Vegetarian, Grand Wedding Feast, Corporate Catering, and South Indian Traditional — with interactive dish swap, remove, and add-on customization.
 - **8-Step Smart Menu Builder**: Event Type → Guests → Food Preference → Service Style → Package/À La Carte → Customization & Optional Services → Review → WhatsApp Enquiry.
-- **Persistent Catering Cart & WhatsApp Ordering**: Zustand + `localStorage` cart drawer, full cart page, React Hook Form + Zod event enquiry form, live WhatsApp preview, copy-message fallback, and explicit reminder that customers must press **Send** inside WhatsApp.
+- **Persistent Catering Cart & WhatsApp Ordering**: Zustand + `localStorage` cart drawer, full cart page, React Hook Form + Zod event enquiry form, live English WhatsApp preview, copy-message fallback, and explicit reminder that customers must press **Send** inside WhatsApp.
 - **Zero Invented Pricing or Claims**: Default dish/package prices are `null` so the UI displays **Request Quote** rather than inventing commercial rates or substituting `₹0`. Brand info, history, and dietary disclaimers are clearly marked editable placeholders.
 
 ## Local Development

@@ -14,6 +14,7 @@ import { cateringPackages } from '@/data/packages';
 import { optionalServices } from '@/data/services';
 import { useCateringStore } from '@/stores/useCateringStore';
 import { useCartCalculations } from '@/hooks/useCartCalculations';
+import { useTranslation } from '@/hooks/useTranslation';
 import { OrnamentalHeading } from '@/components/ui/OrnamentalHeading';
 import { GuestVolumeMeter } from '@/components/ui/GuestVolumeMeter';
 import { DietaryBadge } from '@/components/ui/DietaryBadge';
@@ -21,18 +22,9 @@ import { pricingSettings } from '@/config/pricingSettings';
 import { formatUnitPrice } from '@/utils/pricing';
 import { cn } from '@/utils/cn';
 
-const STEPS = [
-  'Event',
-  'Guests',
-  'Diet',
-  'Service',
-  'Menu Style',
-  'Customize',
-  'Review',
-  'WhatsApp',
-];
-
 export const BuilderPage: React.FC = () => {
+  const { t } = useTranslation();
+  const STEPS = t.builder.stepTitles;
   const [step, setStep] = useState(0);
   const [menuMode, setMenuMode] = useState<'package' | 'alacarte'>('package');
 
@@ -78,9 +70,9 @@ export const BuilderPage: React.FC = () => {
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       <OrnamentalHeading
         as="h1"
-        eyebrow="Interactive Planner"
-        title="Build Your Royal Menu"
-        subtitle="A guided 8-step catering planner synchronized with your cart, live quantity calculator, and WhatsApp enquiry."
+        eyebrow={t.builder.eyebrow}
+        title={t.builder.title}
+        subtitle={t.builder.subtitle}
       />
 
       {/* Stepper */}

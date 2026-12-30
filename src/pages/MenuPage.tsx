@@ -4,6 +4,7 @@ import { businessConfig } from '@/config/business';
 import { categories } from '@/data/categories';
 import { dishes } from '@/data/dishes';
 import { useCateringStore } from '@/stores/useCateringStore';
+import { useTranslation } from '@/hooks/useTranslation';
 import { estimateDishQuantity } from '@/utils/portions';
 import { OrnamentalHeading } from '@/components/ui/OrnamentalHeading';
 import { DishCard } from '@/components/menu/DishCard';
@@ -23,6 +24,7 @@ const CUISINE_FILTERS: CuisineTag[] = [
 ];
 
 export const MenuPage: React.FC = () => {
+  const { t } = useTranslation();
   const [search, setSearch] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<DishCategoryId | 'all'>('all');
   const [dietFilter, setDietFilter] = useState<'all' | 'veg' | 'non-veg' | 'jain'>('all');
@@ -76,13 +78,29 @@ export const MenuPage: React.FC = () => {
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       <OrnamentalHeading
         as="h1"
-        eyebrow="À La Carte Catalogue"
-        title="The Royal Indian Menu"
-        subtitle="Browse starters, slow-braised mains, biryanis, tandoor breads, live chaat counters, sweets, and beverages. Tap any dish for quantity estimates."
+        eyebrow={t.menu.eyebrow}
+        title={t.menu.title}
+        subtitle={t.menu.subtitle}
       />
 
+      {/* Quick Per-Person Kg Example Guide */}
+      <div className="royal-surface mt-8 grid gap-3 rounded-2xl p-4 text-xs sm:grid-cols-3 sm:p-5">
+        <div>
+          <p className="font-semibold text-gold">Starter Example (Paneer Tikka)</p>
+          <p className="mt-1 text-ivory-muted/80">80 g / person → ~9.5 kg for 100 guests</p>
+        </div>
+        <div>
+          <p className="font-semibold text-gold">Main Course Example (Paneer / Dal)</p>
+          <p className="mt-1 text-ivory-muted/80">130–140 g / person → ~15 kg for 100 guests</p>
+        </div>
+        <div>
+          <p className="font-semibold text-gold">Biryani & Sweet Example</p>
+          <p className="mt-1 text-ivory-muted/80">Biryani 200 g • Gulab Jamun 80 g / person</p>
+        </div>
+      </div>
+
       {/* Search & Filter Panel */}
-      <div className="royal-surface mt-10 space-y-5 rounded-3xl p-5 sm:p-6">
+      <div className="royal-surface mt-6 space-y-5 rounded-3xl p-5 sm:p-6">
         <div className="flex flex-col gap-4 md:flex-row md:items-center">
           <div className="relative flex-1">
             <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gold/75" />
@@ -90,7 +108,7 @@ export const MenuPage: React.FC = () => {
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search Paneer Tikka, Biryani, Dosa, Gulab Jamun..."
+              placeholder={t.menu.searchPlaceholder}
               aria-label="Search dishes"
               className="input-royal pl-11"
             />
@@ -99,10 +117,10 @@ export const MenuPage: React.FC = () => {
           <div className="flex flex-wrap items-center gap-2">
             {(
               [
-                { id: 'all', label: 'All Diets' },
-                { id: 'veg', label: 'Vegetarian' },
-                { id: 'non-veg', label: 'Non-Veg' },
-                { id: 'jain', label: 'Jain Option*' },
+                { id: 'all', label: t.menu.allDiets },
+                { id: 'veg', label: t.menu.veg },
+                { id: 'non-veg', label: t.menu.nonVeg },
+                { id: 'jain', label: t.menu.jain },
               ] as const
             ).map((opt) => (
               <button
@@ -112,7 +130,7 @@ export const MenuPage: React.FC = () => {
                 className={cn(
                   'rounded-full border px-3.5 py-2 text-xs font-medium transition',
                   dietFilter === opt.id
-                    ? 'border-gold bg-gold text-charcoal'
+                    ? 'border-gold bg-gold font-semibold text-charcoal'
                     : 'border-gold/25 bg-charcoal-deep text-ivory-muted hover:border-gold/60'
                 )}
               >
@@ -126,7 +144,7 @@ export const MenuPage: React.FC = () => {
         <div className="flex flex-wrap items-center gap-2 border-t border-gold/10 pt-4">
           <span className="mr-1 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-gold/80">
             <Filter className="h-3.5 w-3.5" />
-            Course:
+            {t.menu.course}
           </span>
           <button
             type="button"
@@ -138,7 +156,7 @@ export const MenuPage: React.FC = () => {
                 : 'border-ivory/15 text-ivory-muted hover:border-gold/50'
             )}
           >
-            All Categories ({dishes.length})
+            {t.menu.allCategories} ({dishes.length})
           </button>
           {categories.map((cat) => (
             <button
@@ -160,7 +178,7 @@ export const MenuPage: React.FC = () => {
         {/* Cuisine Pills */}
         <div className="flex flex-wrap items-center gap-2 border-t border-gold/10 pt-4">
           <span className="mr-1 text-[11px] uppercase tracking-[0.2em] text-ivory-muted/60">
-            Regional Style:
+            {t.menu.region}
           </span>
           <button
             type="button"
@@ -172,7 +190,7 @@ export const MenuPage: React.FC = () => {
                 : 'border-ivory/10 text-ivory-muted/70 hover:text-ivory'
             )}
           >
-            All Regions
+            {t.menu.allRegions}
           </button>
           {CUISINE_FILTERS.map((cuisine) => (
             <button
@@ -196,7 +214,7 @@ export const MenuPage: React.FC = () => {
               className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-saffron-warm hover:underline"
             >
               <X className="h-3.5 w-3.5" />
-              Clear filters
+              {t.menu.clearFilters}
             </button>
           )}
         </div>
@@ -205,24 +223,26 @@ export const MenuPage: React.FC = () => {
       {/* Results meta & disclaimer */}
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-ivory-muted/75">
         <p>
-          Showing <span className="font-semibold text-gold-light">{filteredDishes.length}</span>{' '}
-          dishes • Quantity hints shown for <span className="font-semibold text-ivory">{guestCount} guests</span>
+          {t.menu.showing}{' '}
+          <span className="font-semibold text-gold-light">{filteredDishes.length}</span>{' '}
+          {t.menu.dishesWord} • {t.menu.hintsFor}{' '}
+          <span className="font-semibold text-ivory">
+            {guestCount} {t.meter.guestsLabel}
+          </span>
         </p>
         <p className="inline-flex items-center gap-1.5 text-[11px] text-ivory-muted/60">
           <Info className="h-3.5 w-3.5 text-gold" />
-          *Confirm Jain & allergen safety directly with the caterer.
+          {t.menu.confirmNote}
         </p>
       </div>
 
       {/* Grid */}
       {filteredDishes.length === 0 ? (
         <div className="royal-surface mt-10 rounded-3xl p-12 text-center">
-          <p className="font-display text-2xl text-ivory">No dishes match your filters</p>
-          <p className="mt-2 text-sm text-ivory-muted/70">
-            Try clearing a dietary or regional cuisine filter to view the complete catalogue.
-          </p>
+          <p className="font-display text-2xl text-ivory">{t.menu.noResultsTitle}</p>
+          <p className="mt-2 text-sm text-ivory-muted/70">{t.menu.noResultsDesc}</p>
           <button type="button" onClick={resetFilters} className="btn-royal-gold mt-6">
-            Reset All Filters
+            {t.menu.resetBtn}
           </button>
         </div>
       ) : (

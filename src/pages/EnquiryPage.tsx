@@ -7,11 +7,13 @@ import { businessConfig } from '@/config/business';
 import { pricingSettings } from '@/config/pricingSettings';
 import { useCateringStore } from '@/stores/useCateringStore';
 import { useCartCalculations } from '@/hooks/useCartCalculations';
+import { useTranslation } from '@/hooks/useTranslation';
 import { enquiryFormSchema, type EnquiryFormValues } from '@/utils/validation';
 import { buildWhatsAppMessage, openWhatsAppChat } from '@/utils/whatsapp';
 import { OrnamentalHeading } from '@/components/ui/OrnamentalHeading';
 
 export const EnquiryPage: React.FC = () => {
+  const { t } = useTranslation();
   const eventDraft = useCateringStore((s) => s.eventDraft);
   const updateEventDraft = useCateringStore((s) => s.updateEventDraft);
   const setGuestCount = useCateringStore((s) => s.setGuestCount);
@@ -47,8 +49,10 @@ export const EnquiryPage: React.FC = () => {
 
   const formValues = watch();
 
+  // NOTE: WhatsApp message is ALWAYS generated in English regardless of reading language.
   const previewMessage = useMemo(() => {
-    const evLabel = eventTypes.find((e) => e.id === formValues.eventType)?.label ?? formValues.eventType;
+    const evLabel =
+      eventTypes.find((e) => e.id === formValues.eventType)?.label ?? formValues.eventType;
     const srvLabel =
       serviceStyles.find((s) => s.id === formValues.serviceStyle)?.label ?? formValues.serviceStyle;
     const prefLabel =
@@ -112,9 +116,9 @@ export const EnquiryPage: React.FC = () => {
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       <OrnamentalHeading
         as="h1"
-        eyebrow="WhatsApp Ordering"
-        title="Event Enquiry Form"
-        subtitle="Share your celebration details to generate a structured WhatsApp enquiry containing your menu, guest estimates, and requirements."
+        eyebrow={t.enquiry.eyebrow}
+        title={t.enquiry.title}
+        subtitle={t.enquiry.subtitle}
       />
 
       <div className="mt-10 grid gap-8 lg:grid-cols-12">
@@ -126,7 +130,7 @@ export const EnquiryPage: React.FC = () => {
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
               <label className="mb-1.5 block text-xs font-medium text-ivory-muted" htmlFor="customerName">
-                Full Name *
+                {t.enquiry.fullName}
               </label>
               <input
                 id="customerName"
@@ -136,13 +140,13 @@ export const EnquiryPage: React.FC = () => {
                 {...register('customerName')}
               />
               {errors.customerName && (
-                <p className="mt-1 text-xs text-rose-300">{errors.customerName.message}</p>
+                <p className="mt-1 text-xs text-rose-400">{errors.customerName.message}</p>
               )}
             </div>
 
             <div>
               <label className="mb-1.5 block text-xs font-medium text-ivory-muted" htmlFor="whatsappNumber">
-                WhatsApp Number *
+                {t.enquiry.whatsappNumber}
               </label>
               <input
                 id="whatsappNumber"
@@ -152,13 +156,13 @@ export const EnquiryPage: React.FC = () => {
                 {...register('whatsappNumber')}
               />
               {errors.whatsappNumber && (
-                <p className="mt-1 text-xs text-rose-300">{errors.whatsappNumber.message}</p>
+                <p className="mt-1 text-xs text-rose-400">{errors.whatsappNumber.message}</p>
               )}
             </div>
 
             <div>
               <label className="mb-1.5 block text-xs font-medium text-ivory-muted" htmlFor="email">
-                Email (Optional)
+                {t.enquiry.emailOptional}
               </label>
               <input
                 id="email"
@@ -168,13 +172,13 @@ export const EnquiryPage: React.FC = () => {
                 {...register('email')}
               />
               {errors.email && (
-                <p className="mt-1 text-xs text-rose-300">{errors.email.message}</p>
+                <p className="mt-1 text-xs text-rose-400">{errors.email.message}</p>
               )}
             </div>
 
             <div>
               <label className="mb-1.5 block text-xs font-medium text-ivory-muted" htmlFor="eventType">
-                Event Type *
+                {t.enquiry.eventType}
               </label>
               <select id="eventType" className="input-royal" {...register('eventType')}>
                 {eventTypes.map((ev) => (
@@ -187,17 +191,17 @@ export const EnquiryPage: React.FC = () => {
 
             <div>
               <label className="mb-1.5 block text-xs font-medium text-ivory-muted" htmlFor="eventDate">
-                Event Date *
+                {t.enquiry.eventDate}
               </label>
               <input id="eventDate" type="date" className="input-royal" {...register('eventDate')} />
               {errors.eventDate && (
-                <p className="mt-1 text-xs text-rose-300">{errors.eventDate.message}</p>
+                <p className="mt-1 text-xs text-rose-400">{errors.eventDate.message}</p>
               )}
             </div>
 
             <div>
               <label className="mb-1.5 block text-xs font-medium text-ivory-muted" htmlFor="servingTime">
-                Serving Time *
+                {t.enquiry.servingTime}
               </label>
               <input
                 id="servingTime"
@@ -206,13 +210,13 @@ export const EnquiryPage: React.FC = () => {
                 {...register('servingTime')}
               />
               {errors.servingTime && (
-                <p className="mt-1 text-xs text-rose-300">{errors.servingTime.message}</p>
+                <p className="mt-1 text-xs text-rose-400">{errors.servingTime.message}</p>
               )}
             </div>
 
             <div className="sm:col-span-2">
               <label className="mb-1.5 block text-xs font-medium text-ivory-muted" htmlFor="eventLocation">
-                Event Location / Venue *
+                {t.enquiry.location}
               </label>
               <input
                 id="eventLocation"
@@ -222,13 +226,13 @@ export const EnquiryPage: React.FC = () => {
                 {...register('eventLocation')}
               />
               {errors.eventLocation && (
-                <p className="mt-1 text-xs text-rose-300">{errors.eventLocation.message}</p>
+                <p className="mt-1 text-xs text-rose-400">{errors.eventLocation.message}</p>
               )}
             </div>
 
             <div>
               <label className="mb-1.5 block text-xs font-medium text-ivory-muted" htmlFor="guestCount">
-                Guest Count *
+                {t.enquiry.guestCount}
               </label>
               <input
                 id="guestCount"
@@ -239,13 +243,13 @@ export const EnquiryPage: React.FC = () => {
                 {...register('guestCount')}
               />
               {errors.guestCount && (
-                <p className="mt-1 text-xs text-rose-300">{errors.guestCount.message}</p>
+                <p className="mt-1 text-xs text-rose-400">{errors.guestCount.message}</p>
               )}
             </div>
 
             <div>
               <label className="mb-1.5 block text-xs font-medium text-ivory-muted" htmlFor="serviceStyle">
-                Service Style *
+                {t.enquiry.serviceStyle}
               </label>
               <select id="serviceStyle" className="input-royal" {...register('serviceStyle')}>
                 {serviceStyles.map((srv) => (
@@ -258,7 +262,7 @@ export const EnquiryPage: React.FC = () => {
 
             <div className="sm:col-span-2">
               <label className="mb-1.5 block text-xs font-medium text-ivory-muted" htmlFor="foodPreference">
-                Food Preference *
+                {t.enquiry.foodPreference}
               </label>
               <select id="foodPreference" className="input-royal" {...register('foodPreference')}>
                 {foodPreferences.map((pref) => (
@@ -271,7 +275,7 @@ export const EnquiryPage: React.FC = () => {
 
             <div className="sm:col-span-2">
               <label className="mb-1.5 block text-xs font-medium text-ivory-muted" htmlFor="dietaryRequirements">
-                Dietary Requirements (Optional)
+                {t.enquiry.dietaryReqs}
               </label>
               <input
                 id="dietaryRequirements"
@@ -284,7 +288,7 @@ export const EnquiryPage: React.FC = () => {
 
             <div className="sm:col-span-2">
               <label className="mb-1.5 block text-xs font-medium text-ivory-muted" htmlFor="allergyInfo">
-                Allergy Information (Optional)
+                {t.enquiry.allergyInfo}
               </label>
               <input
                 id="allergyInfo"
@@ -297,7 +301,7 @@ export const EnquiryPage: React.FC = () => {
 
             <div className="sm:col-span-2">
               <label className="mb-1.5 block text-xs font-medium text-ivory-muted" htmlFor="specialInstructions">
-                Special Instructions / Event Notes (Optional)
+                {t.enquiry.specialInstructions}
               </label>
               <textarea
                 id="specialInstructions"
@@ -309,19 +313,16 @@ export const EnquiryPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex items-start gap-2.5 rounded-2xl border border-gold/20 bg-maroon/20 p-4 text-xs leading-relaxed text-ivory-muted/85">
+          <div className="flex items-start gap-2.5 rounded-2xl border border-gold/25 bg-maroon/20 p-4 text-xs leading-relaxed text-ivory-muted/85">
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-            <span>
-              Submitting opens WhatsApp with your message pre-filled.{' '}
-              <strong className="text-gold-light">
-                No order is confirmed until you press Send inside WhatsApp and receive confirmation
-                from our catering team.
-              </strong>
-            </span>
+            <div className="space-y-1">
+              <p className="font-semibold text-gold-light">{t.enquiry.whatsappEnglishNotice}</p>
+              <p>{t.enquiry.sendReminder}</p>
+            </div>
           </div>
 
           {launchedNotice && (
-            <div className="rounded-2xl border border-emerald-500/40 bg-emerald-950/50 p-4 text-xs text-emerald-100">
+            <div className="rounded-2xl border border-emerald-500/40 bg-emerald-950/60 p-4 text-xs text-emerald-100">
               WhatsApp chat opened in a new tab! Remember to press <strong>Send</strong> inside
               WhatsApp.
               {wasTruncated &&
@@ -332,25 +333,21 @@ export const EnquiryPage: React.FC = () => {
           <div className="flex flex-wrap gap-3">
             <button type="submit" className="btn-royal-gold flex-1 justify-center">
               <MessageCircle className="h-4 w-4" />
-              Open Enquiry in WhatsApp
+              {t.enquiry.openWhatsapp}
             </button>
-            <button
-              type="button"
-              onClick={handleCopy}
-              className="btn-royal-outline"
-            >
+            <button type="button" onClick={handleCopy} className="btn-royal-outline">
               {copied ? <Check className="h-4 w-4 text-emerald-400" /> : <Copy className="h-4 w-4" />}
-              {copied ? 'Copied!' : 'Copy Full Message'}
+              {copied ? t.enquiry.copied : t.enquiry.copyFull}
             </button>
           </div>
         </form>
 
-        {/* Live WhatsApp Message Preview */}
+        {/* Live English WhatsApp Message Preview */}
         <aside className="lg:col-span-5">
           <div className="royal-surface sticky top-24 rounded-3xl p-6">
             <div className="flex items-center justify-between gap-2">
               <h2 className="font-display text-xl font-semibold text-ivory">
-                Live WhatsApp Preview
+                {t.enquiry.livePreview}
               </h2>
               <button
                 type="button"
@@ -358,7 +355,7 @@ export const EnquiryPage: React.FC = () => {
                 className="inline-flex items-center gap-1 rounded-full border border-gold/30 px-3 py-1 text-[11px] text-gold-light hover:border-gold"
               >
                 {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
-                {copied ? 'Copied' : 'Copy'}
+                {copied ? t.enquiry.copied : 'Copy'}
               </button>
             </div>
             <pre className="mt-4 max-h-[520px] overflow-y-auto whitespace-pre-wrap rounded-2xl border border-gold/15 bg-charcoal-deep p-4 font-sans text-xs leading-relaxed text-ivory-muted/90">

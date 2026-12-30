@@ -3,6 +3,7 @@ import { aggregatePricingLines, calculateLineTotal, formatINR, formatUnitPrice }
 import {
   estimateDishQuantity,
   estimateMenuQuantities,
+  formatPerPersonExample,
   getCourseSharingFactor,
   UNRELIABLE_QUANTITY_TEXT,
 } from '@/utils/portions';
@@ -54,7 +55,16 @@ describe('INR Pricing Engine', () => {
   });
 });
 
-describe('Catering Portion Calculator', () => {
+describe('Catering Portion Calculator (Kg / Litre mode)', () => {
+  it('uses kg or litres for all dishes (no massive piece estimates)', () => {
+    expect(dishes.every((d) => d.portionRule.unit !== 'pieces')).toBe(true);
+    const paneerTikka = dishById.get('paneer-tikka')!;
+    expect(formatPerPersonExample(paneerTikka)).toBe('80 g / person (0.08 kg)');
+    const est250 = estimateDishQuantity(paneerTikka, 250, 'buffet', 1);
+    expect(est250.unit).toBe('kg');
+    expect(est250.displayText).toContain('kg');
+  });
+
   it('applies course-sharing dilution when multiple mains are selected', () => {
     expect(getCourseSharingFactor('main', 1)).toBe(1);
     expect(getCourseSharingFactor('main', 2)).toBeLessThan(1);
@@ -84,7 +94,7 @@ describe('Catering Portion Calculator', () => {
 });
 
 describe('WhatsApp Message & URL Builder', () => {
-  it('generates structured message with all sections and safe encoding', () => {
+  it('generates structured English message with Kg estimates and safe encoding', () => {
     const msg = buildWhatsAppMessage({
       customerName: 'Aarav',
       contactNumber: '+91 9876543210',
@@ -98,7 +108,7 @@ describe('WhatsApp Message & URL Builder', () => {
       selectedPackageName: 'Premium Vegetarian',
       aLaCarteItems: ['Pani Puri'],
       estimatedQuantities: [
-        { dishId: 'pani-puri', dishName: 'Pani Puri', quantity: 1650, unit: 'pieces', displayText: '~1650 pieces' },
+        { dishId: 'pani-puri', dishName: 'Pani Puri', quantity: 14.5, unit: 'kg', displayText: '~14.5 kg' },
       ],
       additionalServices: ['Styled Live Chaat Station'],
       estimatedTotalDisplay: 'Request Quote',
@@ -106,6 +116,7 @@ describe('WhatsApp Message & URL Builder', () => {
     });
 
     expect(msg).toContain('NEW INDIAN CATERING ENQUIRY');
+    expect(msg).toContain('~14.5 kg');
     expect(msg).toContain('Premium Vegetarian');
     expect(msg).toContain('Pani Puri');
     expect(msg).toContain('Request Quote');

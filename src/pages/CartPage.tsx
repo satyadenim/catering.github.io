@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { useCateringStore } from '@/stores/useCateringStore';
 import { useCartCalculations } from '@/hooks/useCartCalculations';
+import { useTranslation } from '@/hooks/useTranslation';
 import { optionalServices } from '@/data/services';
 import { pricingSettings } from '@/config/pricingSettings';
 import { OrnamentalHeading } from '@/components/ui/OrnamentalHeading';
@@ -19,6 +20,7 @@ import { formatUnitPrice } from '@/utils/pricing';
 import { cn } from '@/utils/cn';
 
 export const CartPage: React.FC = () => {
+  const { t } = useTranslation();
   const setGuestCount = useCateringStore((s) => s.setGuestCount);
   const selectPackage = useCateringStore((s) => s.selectPackage);
   const removeDish = useCateringStore((s) => s.removeDish);
@@ -34,9 +36,9 @@ export const CartPage: React.FC = () => {
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       <OrnamentalHeading
         as="h1"
-        eyebrow="Menu & Estimates"
-        title="Your Catering Cart"
-        subtitle="Adjust guest counts, fine-tune dish quantities, add optional services, and review your indicative INR quotation."
+        eyebrow={t.cart.eyebrow}
+        title={t.cart.title}
+        subtitle={t.cart.subtitle}
       />
 
       <div className="mt-10">
@@ -48,20 +50,17 @@ export const CartPage: React.FC = () => {
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-gold/25 bg-maroon/30 text-gold">
             <ShoppingBag className="h-7 w-7" />
           </div>
-          <h2 className="mt-4 font-display text-2xl text-ivory">Your catering cart is empty</h2>
-          <p className="mx-auto mt-2 max-w-md text-sm text-ivory-muted/75">
-            Select dishes from our Indian menu catalogue, choose a predefined catering package, or
-            launch the guided menu builder to start planning.
-          </p>
+          <h2 className="mt-4 font-display text-2xl text-ivory">{t.cart.emptyTitle}</h2>
+          <p className="mx-auto mt-2 max-w-md text-sm text-ivory-muted/75">{t.cart.emptyDesc}</p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <Link to="/builder" className="btn-royal-gold">
-              Build Your Menu
+              {t.nav.builder}
             </Link>
             <Link to="/menu" className="btn-royal-outline">
-              Browse Dishes
+              {t.nav.menu}
             </Link>
             <Link to="/packages" className="btn-royal-outline">
-              View Packages
+              {t.nav.packages}
             </Link>
           </div>
         </div>

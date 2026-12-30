@@ -3,12 +3,14 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Check } from 'lucide-react';
 import { cateringServiceOfferings, optionalServices } from '@/data/services';
 import { useCateringStore } from '@/stores/useCateringStore';
+import { useTranslation } from '@/hooks/useTranslation';
 import { OrnamentalHeading } from '@/components/ui/OrnamentalHeading';
 import { SmartImage } from '@/components/ui/SmartImage';
 import { formatUnitPrice } from '@/utils/pricing';
 import { cn } from '@/utils/cn';
 
 export const ServicesPage: React.FC = () => {
+  const { t } = useTranslation();
   const selectedServiceIds = useCateringStore((s) => s.selectedServiceIds);
   const toggleService = useCateringStore((s) => s.toggleService);
 
@@ -16,9 +18,9 @@ export const ServicesPage: React.FC = () => {
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       <OrnamentalHeading
         as="h1"
-        eyebrow="Bespoke Hospitality"
-        title="Catering Services"
-        subtitle="Tailored Indian culinary production and presentation designed for weddings, corporate events, milestones, and religious gatherings."
+        eyebrow={t.services.eyebrow}
+        title={t.services.title}
+        subtitle={t.services.subtitle}
       />
 
       <div className="mt-12 space-y-10">

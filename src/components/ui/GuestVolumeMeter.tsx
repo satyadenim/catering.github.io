@@ -1,6 +1,7 @@
 import React from 'react';
 import { Minus, Plus, Users } from 'lucide-react';
 import { guestSettings } from '@/config/guestSettings';
+import { useTranslation } from '@/hooks/useTranslation';
 import { cn } from '@/utils/cn';
 
 interface GuestVolumeMeterProps {
@@ -19,6 +20,7 @@ export const GuestVolumeMeter: React.FC<GuestVolumeMeterProps> = ({
   compact = false,
   className,
 }) => {
+  const { t } = useTranslation();
   const { minimumGuests, maximumGuests, step } = guestSettings;
   const clamped = Math.max(minimumGuests, Math.min(maximumGuests, value));
   const pct = (clamped - minimumGuests) / (maximumGuests - minimumGuests);
@@ -26,14 +28,14 @@ export const GuestVolumeMeter: React.FC<GuestVolumeMeterProps> = ({
 
   const scaleTier =
     clamped < 40
-      ? 'Intimate Gathering'
+      ? t.meter.tiers.intimate
       : clamped < 120
-        ? 'Signature Celebration'
+        ? t.meter.tiers.signature
         : clamped < 350
-          ? 'Grand Reception'
+          ? t.meter.tiers.grand
           : clamped < 800
-            ? 'Royal Banquet'
-            : 'Imperial Gala';
+            ? t.meter.tiers.royal
+            : t.meter.tiers.imperial;
 
   const handleAdjust = (delta: number) => {
     const next = Math.max(minimumGuests, Math.min(maximumGuests, clamped + delta));
@@ -60,8 +62,8 @@ export const GuestVolumeMeter: React.FC<GuestVolumeMeterProps> = ({
             <Users className="h-5 w-5" />
           </div>
           <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-gold">
-              Guest Volume Meter
+            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-gold">
+              {t.meter.widgetLabel}
             </p>
             <p className="font-ornament text-base text-ivory-muted">{scaleTier}</p>
           </div>
@@ -118,7 +120,7 @@ export const GuestVolumeMeter: React.FC<GuestVolumeMeterProps> = ({
                 className="flex-1 rounded-full transition-all duration-200"
                 style={{
                   height: `${barHeight}%`,
-                  backgroundColor: active ? barColor : 'rgba(255, 249, 239, 0.1)',
+                  backgroundColor: active ? barColor : 'rgba(168, 137, 45, 0.16)',
                   boxShadow: active ? `0 0 10px ${barColor}55` : 'none',
                 }}
               />
@@ -151,16 +153,22 @@ export const GuestVolumeMeter: React.FC<GuestVolumeMeterProps> = ({
       </div>
 
       <div className="mt-2 flex items-center justify-between text-[11px] text-ivory-muted/70">
-        <span>{minimumGuests} guests</span>
-        <span>Step {step}</span>
-        <span>{maximumGuests.toLocaleString('en-IN')} guests</span>
+        <span>
+          {minimumGuests} {t.meter.guestsLabel}
+        </span>
+        <span>
+          {t.meter.stepLabel} {step}
+        </span>
+        <span>
+          {maximumGuests.toLocaleString('en-IN')} {t.meter.guestsLabel}
+        </span>
       </div>
 
       {/* Quick Presets */}
       {!compact && (
         <div className="mt-5 flex flex-wrap items-center gap-2">
-          <span className="mr-1 text-[11px] uppercase tracking-[0.2em] text-ivory-muted/60">
-            Quick Select:
+          <span className="mr-1 text-[11px] uppercase tracking-[0.18em] text-ivory-muted/60">
+            {t.meter.quickSelect}
           </span>
           {PRESETS.map((preset) => (
             <button
@@ -170,7 +178,7 @@ export const GuestVolumeMeter: React.FC<GuestVolumeMeterProps> = ({
               className={cn(
                 'rounded-full border px-3 py-1 text-xs font-medium transition',
                 clamped === preset
-                  ? 'border-gold bg-gold text-charcoal'
+                  ? 'border-gold bg-gold font-semibold text-charcoal'
                   : 'border-gold/25 bg-charcoal-deep/70 text-ivory-muted hover:border-gold/60 hover:text-gold-light'
               )}
             >
