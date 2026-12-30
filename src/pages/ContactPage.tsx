@@ -1,0 +1,106 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { businessConfig } from '@/config/business';
+import { OrnamentalHeading } from '@/components/ui/OrnamentalHeading';
+import { openWhatsAppChat } from '@/utils/whatsapp';
+
+export const ContactPage: React.FC = () => {
+  const handleDirectWhatsApp = () => {
+    openWhatsAppChat(
+      `Hello ${businessConfig.brandName},\nI would like to check catering availability and discuss menu options.`
+    );
+  };
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <OrnamentalHeading
+        as="h1"
+        eyebrow="Direct Hospitality"
+        title="Contact & Enquiries"
+        subtitle="Connect directly via WhatsApp for availability checks, tasting requests, and customized event quotations."
+      />
+
+      <div className="mt-12 grid gap-6 md:grid-cols-2">
+        <div className="royal-surface rounded-3xl p-7 sm:p-9">
+          <p className="font-ornament text-sm uppercase tracking-[0.22em] text-gold">
+            Placeholder Business Details
+          </p>
+          <h2 className="mt-1 font-display text-2xl font-semibold text-ivory">
+            {businessConfig.brandName}
+          </h2>
+          <p className="mt-2 text-xs text-ivory-muted/70">
+            Update these values in <code className="text-gold-light">src/config/business.ts</code>{' '}
+            before launch.
+          </p>
+
+          <ul className="mt-6 space-y-4 text-sm text-ivory-muted/85">
+            <li className="flex items-start gap-3">
+              <Phone className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
+              <div>
+                <p className="font-medium text-ivory">Phone / WhatsApp</p>
+                <p className="text-xs text-ivory-muted/75">{businessConfig.displayPhone}</p>
+              </div>
+            </li>
+            <li className="flex items-start gap-3">
+              <Mail className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
+              <div>
+                <p className="font-medium text-ivory">Email</p>
+                <p className="break-all text-xs text-ivory-muted/75">{businessConfig.email}</p>
+              </div>
+            </li>
+            <li className="flex items-start gap-3">
+              <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
+              <div>
+                <p className="font-medium text-ivory">Service Area & Kitchen</p>
+                <p className="text-xs text-ivory-muted/75">{businessConfig.addressLine}</p>
+                <p className="text-xs text-ivory-muted/65">{businessConfig.serviceArea}</p>
+              </div>
+            </li>
+            <li className="flex items-start gap-3">
+              <Clock className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
+              <div>
+                <p className="font-medium text-ivory">Consultations</p>
+                <p className="text-xs text-ivory-muted/75">{businessConfig.operatingHours}</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div className="ivory-panel flex flex-col justify-between rounded-3xl p-7 sm:p-9">
+          <div>
+            <p className="font-ornament text-sm font-semibold uppercase tracking-[0.22em] text-maroon">
+              Fastest Response
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-semibold text-ink">
+              Start Your Enquiry on WhatsApp
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+              Already have a date or guest count in mind? Build your menu first so your WhatsApp
+              message automatically includes selected dishes, estimated quantities, and service
+              preferences.
+            </p>
+          </div>
+
+          <div className="mt-8 flex flex-col gap-3">
+            <button
+              type="button"
+              onClick={handleDirectWhatsApp}
+              className="btn-royal-maroon w-full justify-center"
+            >
+              <MessageCircle className="h-4 w-4" />
+              Chat Directly on WhatsApp
+            </button>
+            <Link
+              to="/builder"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-maroon/35 px-6 py-3 text-sm font-semibold text-maroon transition hover:bg-maroon/10"
+            >
+              Build Menu Before Enquiring
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};

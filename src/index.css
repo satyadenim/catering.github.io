@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-charcoal: #121212;
+    --color-maroon: #521c27;
+    --color-gold: #d4af37;
+    --color-saffron: #e69b35;
+    --color-ivory: #fff9ef;
+    --color-ink: #242424;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #121212;
+    color: #fff9ef;
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #121212;
+    color: #fff9ef;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Playfair Display', Georgia, serif;
+    letter-spacing: -0.015em;
+  }
+}
+
+@layer components {
+  .font-ornament {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  .gold-divider {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(212, 175, 55, 0.25) 18%,
+      rgba(212, 175, 55, 0.75) 50%,
+      rgba(212, 175, 55, 0.25) 82%,
+      transparent 100%
+    );
+  }
+
+  .royal-glass {
+    background: rgba(24, 21, 21, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(212, 175, 55, 0.18);
+  }
+
+  .royal-surface {
+    background: linear-gradient(160deg, #1b1716 0%, #141111 100%);
+    border: 1px solid rgba(212, 175, 55, 0.16);
+    box-shadow: 0 24px 55px -24px rgba(0, 0, 0, 0.75);
+  }
+
+  .ivory-panel {
+    background: linear-gradient(180deg, #fff9ef 0%, #f7efe0 100%);
+    color: #242424;
+    border: 1px solid rgba(168, 137, 45, 0.26);
+  }
+
+  .btn-royal-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-semibold tracking-wide text-charcoal transition-all duration-300 hover:bg-gold-light hover:shadow-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 active:scale-[0.98];
+  }
+
+  .btn-royal-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-gold/45 bg-charcoal/50 px-6 py-3 text-sm font-medium tracking-wide text-ivory transition-all duration-300 hover:border-gold hover:bg-maroon/40 hover:text-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 active:scale-[0.98];
+  }
+
+  .btn-royal-maroon {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-gold/30 bg-maroon px-6 py-3 text-sm font-semibold tracking-wide text-ivory transition-all duration-300 hover:bg-maroon-rich hover:border-gold/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 active:scale-[0.98];
+  }
+
+  .input-royal {
+    @apply w-full rounded-xl border border-gold/25 bg-charcoal-deep/80 px-4 py-3 text-sm text-ivory placeholder:text-ivory-muted/45 transition-colors focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold/50 [color-scheme:dark];
+  }
+
+  select.input-royal option {
+    background-color: #121212;
+    color: #fff9ef;
+  }
+
+  /* Signature Guest Volume Meter Range Input */
+  input[type='range'].volume-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  input[type='range'].volume-slider::-webkit-slider-runnable-track {
+    height: 8px;
+    border-radius: 999px;
+    background: transparent;
+  }
+
+  input[type='range'].volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 26px;
+    width: 26px;
+    border-radius: 999px;
+    background: radial-gradient(circle at 35% 30%, #f5e095 0%, #d4af37 58%, #8c6e1b 100%);
+    border: 2px solid #fff9ef;
+    box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.24), 0 6px 16px rgba(0, 0, 0, 0.65);
+    margin-top: -9px;
+    transition: transform 0.15s ease;
+  }
+
+  input[type='range'].volume-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+  }
+
+  input[type='range'].volume-slider::-moz-range-thumb {
+    height: 26px;
+    width: 26px;
+    border-radius: 999px;
+    background: radial-gradient(circle at 35% 30%, #f5e095 0%, #d4af37 58%, #8c6e1b 100%);
+    border: 2px solid #fff9ef;
+    box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.24), 0 6px 16px rgba(0, 0, 0, 0.65);
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #121212;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3d3124;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8892d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
