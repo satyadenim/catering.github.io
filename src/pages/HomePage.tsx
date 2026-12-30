@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -6,9 +6,6 @@ import {
   ArrowRight,
   Calculator,
   MessageCircle,
-  Pause,
-  Play,
-  Rotate3d,
   Sparkles,
   UtensilsCrossed,
 } from 'lucide-react';
@@ -16,9 +13,10 @@ import { dishes } from '@/data/dishes';
 import { cateringPackages } from '@/data/packages';
 import { cateringServiceOfferings } from '@/data/services';
 import { useCateringStore } from '@/stores/useCateringStore';
-import { useReducedMotion, useWebGLSupport } from '@/hooks/useMotionAndWebGL';
+import { useReducedMotion } from '@/hooks/useMotionAndWebGL';
 import { useTranslation } from '@/hooks/useTranslation';
 import { ShinyLogo3D } from '@/components/ui/ShinyLogo3D';
+import { SpinningThaliShowcase } from '@/components/ui/SpinningThaliShowcase';
 import { OrnamentalHeading } from '@/components/ui/OrnamentalHeading';
 import { GuestVolumeMeter } from '@/components/ui/GuestVolumeMeter';
 import { DishCard } from '@/components/menu/DishCard';
@@ -29,14 +27,10 @@ import type { Dish } from '@/types/catering';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const RoyalThaliScene = lazy(() => import('@/components/three/RoyalThaliScene'));
-
 export const HomePage: React.FC = () => {
   const { t } = useTranslation();
   const containerRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
-  const webglSupported = useWebGLSupport();
-  const [pause3D, setPause3D] = useState(false);
   const [activeDish, setActiveDish] = useState<Dish | null>(null);
 
   const guestCount = useCateringStore((s) => s.guestCount);
@@ -86,11 +80,9 @@ export const HomePage: React.FC = () => {
     }
   };
 
-  const canRender3D = webglSupported && !reducedMotion;
-
   return (
     <div ref={containerRef} className="-mt-20">
-      {/* Cinematic Royal Hero with Interactive 3D Brass Thali */}
+      {/* Cinematic Royal Hero with Slow-Spinning Interactive Thali */}
       <section className="relative min-h-[100svh] overflow-hidden bg-royal-radial pt-24 pb-16">
         <div className="hero-bg-photo absolute inset-0 opacity-20">
           <SmartImage
@@ -144,46 +136,8 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          <div className="relative lg:col-span-6">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2rem] border border-gold/25 bg-charcoal-deep/55 shadow-royal sm:aspect-[5/4]">
-              {canRender3D ? (
-                <Suspense
-                  fallback={
-                    <SmartImage
-                      src="./images/hero-feast.jpg"
-                      alt="Royal Indian banquet presentation"
-                      className="h-full w-full opacity-80"
-                    />
-                  }
-                >
-                  <RoyalThaliScene paused={pause3D} className="h-full w-full" />
-                </Suspense>
-              ) : (
-                <SmartImage
-                  src="./images/hero-feast.jpg"
-                  alt="Royal Indian banquet presentation"
-                  className="h-full w-full"
-                />
-              )}
-
-              <div className="pointer-events-none absolute inset-x-4 bottom-4 flex items-center justify-between gap-2">
-                <div className="royal-glass pointer-events-auto inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] text-ivory-muted">
-                  <Rotate3d className="h-3.5 w-3.5 text-gold" />
-                  <span>{canRender3D ? t.hero.dragHint : t.hero.staticHint}</span>
-                </div>
-                {canRender3D && (
-                  <button
-                    type="button"
-                    onClick={() => setPause3D((p) => !p)}
-                    aria-label={pause3D ? 'Resume 3D thali rotation' : 'Pause 3D thali rotation'}
-                    className="royal-glass pointer-events-auto inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] text-gold-light hover:border-gold"
-                  >
-                    {pause3D ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
-                    {pause3D ? t.hero.rotate : t.hero.pause}
-                  </button>
-                )}
-              </div>
-            </div>
+          <div className="relative flex items-center justify-center lg:col-span-6">
+            <SpinningThaliShowcase />
           </div>
         </div>
       </section>

@@ -1,6 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import {
+  ArrowRight,
+  Clock,
+  ExternalLink,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+} from 'lucide-react';
 import { businessConfig } from '@/config/business';
 import { useTranslation } from '@/hooks/useTranslation';
 import { ShinyLogo3D } from '@/components/ui/ShinyLogo3D';
@@ -48,7 +56,12 @@ export const ContactPage: React.FC = () => {
               <Phone className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
               <div>
                 <p className="font-medium text-ivory">Phone / WhatsApp</p>
-                <p className="text-xs text-ivory-muted/75">{businessConfig.displayPhone}</p>
+                <a
+                  href={`tel:${businessConfig.phoneHref}`}
+                  className="text-xs text-ivory-muted/75 transition hover:text-gold-light"
+                >
+                  {businessConfig.displayPhone}
+                </a>
               </div>
             </li>
             <li className="flex items-start gap-3">
@@ -106,6 +119,43 @@ export const ContactPage: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Google Map Location Section */}
+      <section className="royal-surface mt-10 overflow-hidden rounded-3xl p-5 sm:p-7">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p className="font-ornament text-xs uppercase tracking-[0.24em] text-gold">
+              Find Us • Location Map
+            </p>
+            <h2 className="mt-1 font-display text-2xl font-semibold text-ivory">
+              {businessConfig.googleMap.label}
+            </h2>
+            <p className="mt-1 text-xs text-ivory-muted/70">{businessConfig.googleMap.note}</p>
+          </div>
+
+          <a
+            href={businessConfig.googleMap.directionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-royal-gold shrink-0 py-2.5 text-xs"
+          >
+            <MapPin className="h-4 w-4" />
+            Open in Google Maps
+            <ExternalLink className="h-3.5 w-3.5" />
+          </a>
+        </div>
+
+        <div className="overflow-hidden rounded-2xl border border-gold/25 bg-charcoal-deep">
+          <iframe
+            title="Shree Balaji Caterers Google Map Location"
+            src={businessConfig.googleMap.embedUrl}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+            className="h-[340px] w-full border-0 sm:h-[420px]"
+          />
+        </div>
+      </section>
     </div>
   );
 };

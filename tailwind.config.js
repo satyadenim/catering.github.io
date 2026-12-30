@@ -57,6 +57,7 @@ export default {
       animation: {
         'float-slow': 'floatSlow 7s ease-in-out infinite',
         'spin-ultra-slow': 'spin 60s linear infinite',
+        'spin-thali': 'spin 44s linear infinite',
         'logo-shine': 'logoShine 4.5s ease-in-out infinite',
       },
       keyframes: {

@@ -15,10 +15,31 @@ export const businessConfig = {
   /** International format WITHOUT '+' or spaces, e.g. 9198XXXXXXXX */
   whatsappNumber: '919000000000',
   displayPhone: '+91 90000 00000 (Placeholder)',
+  phoneHref: '+919000000000',
   email: 'enquiries@shreebalajicaterers.in',
   serviceArea: 'Your City & Surrounding Regions (Editable in src/config/business.ts)',
-  addressLine: 'Kitchen Address Placeholder — Update before launch',
-  operatingHours: 'By Appointment & Event Schedule (Editable)',
+  addressLine: 'Shop / Kitchen Address Placeholder, City, State, India (Edit in src/config/business.ts)',
+  operatingHours: 'Mon–Sun: By Appointment & Event Schedule (Editable)',
+  /**
+   * Optional override for the hero circular thali image.
+   * Leave empty to use the bundled copyright-free public/images/royal-thali.webp.
+   */
+  customThaliImage: '',
+  googleMap: {
+    label: 'Shree Balaji Caterers Kitchen Location',
+    /**
+     * Short share link (maps.app.goo.gl/...) → used by the "Get Directions" button.
+     */
+    directionsUrl: 'https://www.google.com/maps/search/?api=1&query=India',
+    /**
+     * FULL EMBED url → used by the footer mini-map & Contact Us <iframe>.
+     * Get it from: Google Maps → Share → "Embed a map" → copy ONLY the src="..." value.
+     * NOTE: short maps.app.goo.gl links will NOT load inside an <iframe>.
+     */
+    embedUrl:
+      'https://maps.google.com/maps?q=India&t=&z=5&ie=UTF8&iwloc=&output=embed',
+    note: 'Placeholder map — replace directionsUrl & embedUrl in src/config/business.ts with your exact kitchen pin.',
+  },
   socialLinks: {
     instagram: '',
     facebook: '',

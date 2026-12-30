@@ -7,9 +7,11 @@ export type LanguageCode = 'en' | 'hi' | 'mr' | 'te';
 interface PreferencesState {
   theme: ThemeMode;
   language: LanguageCode;
+  languagePromptDismissed: boolean;
   setTheme: (theme: ThemeMode) => void;
   toggleTheme: () => void;
   setLanguage: (language: LanguageCode) => void;
+  dismissLanguagePrompt: () => void;
 }
 
 export function applyThemeToDocument(theme: ThemeMode) {
@@ -25,6 +27,7 @@ export const usePreferencesStore = create<PreferencesState>()(
     (set, get) => ({
       theme: 'dark',
       language: 'en',
+      languagePromptDismissed: false,
 
       setTheme: (theme) => {
         applyThemeToDocument(theme);
@@ -37,7 +40,10 @@ export const usePreferencesStore = create<PreferencesState>()(
         set({ theme: next });
       },
 
-      setLanguage: (language) => set({ language }),
+      setLanguage: (language) =>
+        set({ language, languagePromptDismissed: true }),
+
+      dismissLanguagePrompt: () => set({ languagePromptDismissed: true }),
     }),
     {
       name: 'sbc-preferences-v1',

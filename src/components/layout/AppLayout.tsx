@@ -4,6 +4,7 @@ import { Navbar } from '@/components/navigation/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { CartDrawer } from '@/components/cart/CartDrawer';
 import { FloatingActions } from '@/components/layout/FloatingActions';
+import { LanguageToast } from '@/components/ui/LanguageToast';
 
 export const AppLayout: React.FC = () => {
   const { pathname } = useLocation();
@@ -21,6 +22,7 @@ export const AppLayout: React.FC = () => {
       <Footer />
       <CartDrawer />
       <FloatingActions />
+      <LanguageToast />
     </div>
   );
 };
